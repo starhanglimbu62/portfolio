@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgive Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Literata:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-deep:#1a0a12;
+    --wine:#2c1220;
+    --wine-soft:#3d1b2c;
+    --rose:#e6a5b8;
+    --rose-deep:#c1607f;
+    --gold:#d8b46c;
+    --ivory:#f6ece2;
+    --ivory-dim:#cfbcb8;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(216,180,108,0.10), transparent 55%),
+      radial-gradient(ellipse at 80% 100%, rgba(193,96,127,0.18), transparent 55%),
+      var(--wine-deep);
+    color:var(--ivory);
+    font-family:'Literata', serif;
+    overflow-x:hidden;
+  }
+
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 20px;
+    position:relative;
+  }
+
+  /* drifting embers */
+  .ember{
+    position:fixed;
+    bottom:-10px;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--gold);
+    opacity:0.5;
+    pointer-events:none;
+    animation:rise linear infinite;
+    z-index:1;
+  }
+  @keyframes rise{
+    to{ transform:translateY(-110vh) translateX(var(--drift,20px)); opacity:0; }
+  }
+
+  .stage{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:640px;
+  }
+
+  .card{
+    background:linear-gradient(180deg, var(--wine-soft), var(--wine));
+    border:1px solid rgba(216,180,108,0.25);
+    border-radius:4px;
+    padding:56px 44px 48px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.03);
+    position:relative;
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid rgba(216,180,108,0.18);
+    border-radius:2px;
+    pointer-events:none;
+  }
+
+  .seal{
+    width:56px;
+    height:56px;
+    margin:0 auto 28px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--rose-deep), #7a2c40 70%);
+    box-shadow:0 4px 14px rgba(0,0,0,0.4), inset 0 0 0 2px rgba(216,180,108,0.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    color:var(--gold);
+    font-family:'Fraunces', serif;
+  }
+
+  .eyebrow{
+    text-align:center;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold);
+    margin-bottom:14px;
+    font-family:'Literata', serif;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(28px, 5vw, 40px);
+    text-align:center;
+    margin:0 0 22px;
+    color:var(--ivory);
+    line-height:1.2;
+  }
+
+  .lede{
+    text-align:center;
+    color:var(--ivory-dim);
+    font-size:16px;
+    line-height:1.75;
+    margin:0 auto 28px;
+    max-width:480px;
+  }
+
+  details.letter{
+    margin:0 auto 34px;
+    max-width:520px;
+    border-top:1px solid rgba(216,180,108,0.2);
+    border-bottom:1px solid rgba(216,180,108,0.2);
+    padding:14px 4px;
+  }
+
+  details.letter summary{
+    cursor:pointer;
+    text-align:center;
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    list-style:none;
+    outline:none;
+  }
+  details.letter summary::-webkit-details-marker{ display:none; }
+  details.letter summary::after{ content:" ↓"; }
+  details.letter[open] summary::after{ content:" ↑"; }
+
+  .letter-body{
+    padding-top:18px;
+    font-size:15.5px;
+    line-height:1.9;
+    color:var(--ivory-dim);
+  }
+  .letter-body p{ margin:0 0 16px; }
+  .letter-body p:last-child{ margin-bottom:0; }
+  .sign-off{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--rose);
+    margin-top:18px !important;
+  }
+
+  .choice-row{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    align-items:center;
+    margin-top:6px;
+    position:relative;
+    min-height:56px;
+  }
+
+  button{
+    font-family:'Literata', serif;
+    font-size:15px;
+    letter-spacing:0.03em;
+    border-radius:2px;
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #yesBtn{
+    background:var(--gold);
+    color:var(--wine-deep);
+    border:1px solid var(--gold);
+    padding:14px 34px;
+    font-weight:600;
+    box-shadow:0 8px 24px rgba(216,180,108,0.25);
+  }
+  #yesBtn:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(216,180,108,0.35); }
+  #yesBtn:focus-visible{ outline:2px solid var(--ivory); outline-offset:3px; }
+
+  #noBtn{
+    background:transparent;
+    color:var(--ivory-dim);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:14px 30px;
+    position:fixed;
+    z-index:50;
+    will-change:left, top;
+  }
+  #noBtn:focus-visible{ outline:2px solid var(--rose); outline-offset:3px; }
+
+  .taunt{
+    position:fixed;
+    z-index:51;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--rose);
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 0.2s ease, transform 0.4s ease;
+    white-space:nowrap;
+  }
+  .taunt.show{ opacity:0.9; }
+
+  .footer-note{
+    text-align:center;
+    margin-top:30px;
+    font-size:12px;
+    color:rgba(207,188,184,0.5);
+    letter-spacing:0.05em;
+  }
+
+  /* reveal state */
+  .reveal{
+    display:none;
+  }
+  .reveal.show{
+    display:block;
+    animation:fadeUp 0.7s ease both;
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .reveal h2{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(24px, 4.5vw, 32px);
+    text-align:center;
+    color:var(--gold);
+    margin:0 0 24px;
+  }
+
+  .petal{
+    position:fixed;
+    top:-20px;
+    font-size:18px;
+    pointer-events:none;
+    z-index:60;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(340deg); opacity:0.15; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ember, .petal{ animation:none; display:none; }
+    button{ transition:none; }
+  }
+
+  @media (max-width:520px){
+    .card{ padding:40px 24px 36px; }
+    .choice-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card" id="mainCard">
+    <div class="seal">✒</div>
+    <div class="eyebrow">A Letter, Held Too Long</div>
+    <h1>Will you forgive me?</h1>
+    <p class="lede">I know sorry is a small word for what I did. I'm asking anyway, because it's the truest word I have.</p>
+
+    <details class="letter">
+      <summary>Read the letter</summary>
+      <div class="letter-body">
+        <p>I have started this letter more times than I can count, and deleted it just as many, because every version sounded like an excuse and I don't want to give you an excuse. I want to give you the truth.</p>
+        <p>I was wrong. Not careless in some small, forgivable way, but wrong in a way that cost you something you didn't deserve to lose: your trust, your peace, a little bit of your faith in me. I saw it happen and I didn't stop it in time, and that failure sits on me, not on you.</p>
+        <p>I keep replaying the moment I could have chosen differently. I could have been honest sooner. I could have thought about how it would land on you before I let it happen. I didn't, and I'm not going to dress that up as anything other than what it was: my mistake, made by me, owned by me.</p>
+        <p>I'm not writing this so you'll feel obligated to say it's fine. It isn't fine, and I don't need you to pretend it is. I'm writing this because you deserve to hear, plainly, that I see what I did, I understand why it hurt, and I am not the same person who did it without a second thought. I've had to sit with that version of myself and I don't like what I saw.</p>
+        <p>If you need time, take it. If you need distance, take that too. I'm not asking for forgiveness on my timeline. I'm asking because the alternative, saying nothing and hoping it fades, felt like a second betrayal, and I couldn't do that to you twice.</p>
+        <p>What I can promise isn't perfection. It's attention. I will pay attention to the things that matter to you, the things I overlooked before. I will not ask you to forget this happened. I'm only asking for the chance to show you it won't happen again, one ordinary day at a time.</p>
+        <p class="sign-off">Still yours, if you'll have me. Still sorry, whether you do or not.</p>
+      </div>
+    </details>
+
+    <div class="choice-row" id="choiceRow">
+      <button id="yesBtn">I forgive you</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <p class="footer-note">One of these buttons keeps its word. The other doesn't get to answer.</p>
+  </div>
+
+  <div class="card reveal" id="revealCard">
+    <div class="seal">♥</div>
+    <h2>Dear Raichu Bebe. I am sorry.</h2>
+    <div class="letter-body">
+      <p>I am sorry for not being able to be the best boyfriend in this whole world. i am so sorry for making you feel that way. But, i want you to remember our moments together the moments we enjoyed. The moment when we didn't had anything but our self.</p>
+      <p>Choosing someone after they've let you down isn't naive, it's generous, and I understand the difference. You're not saying it didn't hurt. You're saying you believe there's more to this than the worst moment in it. I want to spend a long time proving that belief right.</p>
+      <p>Here's what I choose, in return, starting now: I choose to tell you the truth even when it's inconvenient for me. I choose to notice the small things you care about instead of waiting for the big ones to remind me. I choose patience on the days you're still working through what happened, without making that your fault for taking time.</p>
+      <p>I choose you on the easy days and on the days that test whether any of this was real. I choose the version of us that learns from this instead of the version that just moves past it and pretends it didn't happen.</p>
+      <p>You didn't have to open this letter. You didn't have to click that button. But you did, and I felt that, and I won't forget it. Thank you for the second chance. I intend to use it well.</p>
+      <p class="sign-off">With everything I have left to give, thank you.</p>
+    </div>
+  </div>
+</div>
+
+<span class="taunt" id="taunt"></span>
+
+<script>
+  // ambient embers
+  const emberCount = 22;
+  for(let i=0;i<emberCount;i++){
+    const e = document.createElement('div');
+    e.className = 'ember';
+    e.style.left = Math.random()*100 + 'vw';
+    e.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    e.style.animationDuration = (6+Math.random()*8)+'s';
+    e.style.animationDelay = (Math.random()*8)+'s';
+    document.body.appendChild(e);
+  }
+
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const taunt = document.getElementById('taunt');
+  const mainCard = document.getElementById('mainCard');
+  const revealCard = document.getElementById('revealCard');
+
+  const lines = [
+    "not today",
+    "try again",
+    "so close",
+    "nope",
+    "keep dreaming",
+    "almost had it",
+    "no takebacks",
+    "this one's rigged",
+    "you can't catch what you can't reach",
+    "I already know your answer"
+  ];
+
+  let dodges = 0;
+
+  function placeButtonAway(fromX, fromY){
+    const w = noBtn.offsetWidth || 120;
+    const h = noBtn.offsetHeight || 48;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let x, y, dist;
+    let tries = 0;
+    do {
+      x = Math.random() * (vw - w - 20) + 10;
+      y = Math.random() * (vh - h - 20) + 10;
+      const dx = (x + w/2) - fromX;
+      const dy = (y + h/2) - fromY;
+      dist = Math.sqrt(dx*dx + dy*dy);
+      tries++;
+    } while (dist < Math.min(vw, vh) * 0.35 && tries < 12);
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+
+    dodges++;
+    taunt.textContent = lines[Math.min(dodges-1, lines.length-1)] || lines[Math.floor(Math.random()*lines.length)];
+    const tx = Math.min(Math.max(x, 10), vw - 140);
+    const ty = Math.max(y - 26, 10);
+    taunt.style.left = tx + 'px';
+    taunt.style.top = ty + 'px';
+    taunt.classList.add('show');
+    clearTimeout(taunt._t);
+    taunt._t = setTimeout(()=> taunt.classList.remove('show'), 1200);
+  }
+
+  // give it a starting fixed position once laid out
+  function initNoBtnPosition(){
+    const rect = noBtn.getBoundingClientRect();
+    noBtn.style.left = rect.left + 'px';
+    noBtn.style.top = rect.top + 'px';
+  }
+  window.addEventListener('load', initNoBtnPosition);
+
+  const DODGE_RADIUS = 90;
+
+  function maybeDodge(clientX, clientY){
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width/2;
+    const cy = rect.top + rect.height/2;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if(dist < DODGE_RADIUS){
+      placeButtonAway(clientX, clientY);
+    }
+  }
+
+  document.addEventListener('mousemove', (e)=> maybeDodge(e.clientX, e.clientY));
+  document.addEventListener('touchstart', (e)=>{
+    const t = e.touches[0];
+    if(t) maybeDodge(t.clientX, t.clientY);
+  }, {passive:true});
+
+  noBtn.addEventListener('pointerenter', (e)=> placeButtonAway(e.clientX, e.clientY));
+  noBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    placeButtonAway(e.clientX, e.clientY);
+  });
+
+  function spawnPetals(){
+    const petals = ['🌹','♥','✧'];
+    for(let i=0;i<26;i++){
+      setTimeout(()=>{
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.textContent = petals[Math.floor(Math.random()*petals.length)];
+        p.style.left = Math.random()*100+'vw';
+        p.style.animationDuration = (3+Math.random()*3)+'s';
+        p.style.fontSize = (14+Math.random()*14)+'px';
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(), 6500);
+      }, i*80);
+    }
+  }
+
+  yesBtn.addEventListener('click', ()=>{
+    mainCard.style.display = 'none';
+    revealCard.classList.add('show');
+    noBtn.style.display = 'none';
+    taunt.style.display = 'none';
+    spawnPetals();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
