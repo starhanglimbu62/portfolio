@@ -25,6 +25,23 @@
             : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
           document.documentElement.dataset.theme = theme;
         } catch {}
+
+        // Prevent zoom-out (including touchpad pinch zoom-out).
+        document.addEventListener("wheel", (e) => {
+          if (e.ctrlKey && e.deltaY > 0) e.preventDefault();
+        }, { passive: false });
+        document.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && (e.key === "-" || e.key === "_")) {
+            e.preventDefault();
+          }
+        });
+        const blockZoomOut = (e) => {
+          const scale = typeof e.scale === "number" ? e.scale : 1;
+          if (scale < 1) e.preventDefault();
+        };
+        document.addEventListener("gesturestart", blockZoomOut, { passive: false });
+        document.addEventListener("gesturechange", blockZoomOut, { passive: false });
+        document.addEventListener("gestureend", blockZoomOut, { passive: false });
       })();
     </script>
     <div id="root"></div>

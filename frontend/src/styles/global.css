@@ -23,6 +23,7 @@ html {
   min-width: 0;
   scroll-behavior: smooth;
   font-size: clamp(15px, 0.2vw + 14px, 18px);
+  touch-action: pan-x pan-y;
 }
 
 body {
