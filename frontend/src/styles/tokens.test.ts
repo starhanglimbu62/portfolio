@@ -29,7 +29,8 @@ describe("design tokens", () => {
     expect(token("--on-accent")).toBe("#F6F5F1");
     expect(token("--danger")).toBe("#B54A3C");
     expect(token("--text-display")).toBe("clamp(3rem, 8.5vw, 6.75rem)");
-    expect(token("--section-space")).toBe("clamp(4rem, 8vw, 7rem)");
+    expect(token("--section-space")).toBe("clamp(3.5rem, 7vw, 7.5rem)");
+    expect(token("--container-max")).toBe("clamp(20rem, 92vw, 86rem)");
   });
 
   it("keeps global styles wired to tokens", () => {
