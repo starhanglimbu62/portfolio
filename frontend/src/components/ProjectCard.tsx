@@ -13,10 +13,13 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
       )}
       <span className="project-card__details">
         <span>
-          <span className="project-card__title">{project.title}</span>
+          <span className="project-card__title">
+            {project.title}
+            {project.live_url ? <span className="project-card__live">Live</span> : null}
+          </span>
           {project.tagline ? <span className="project-card__tagline">{project.tagline}</span> : null}
           {project.tech_stack.length ? (
-            <span className="project-card__stack">{project.tech_stack.join(", ")}</span>
+            <span className="project-card__stack">{project.tech_stack.join(" · ")}</span>
           ) : null}
         </span>
         <span className="project-card__meta">

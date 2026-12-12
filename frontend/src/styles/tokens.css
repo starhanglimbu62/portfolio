@@ -1,21 +1,23 @@
 :root {
   color-scheme: dark;
 
-  --bg: #0B0C0F;
-  --surface: #111319;
-  --surface-raised: #171A21;
-  --fg: #E8E6E1;
-  --muted: #A6A9B0;
-  --faint: #7C8089;
-  --line: rgba(232, 230, 225, 0.12);
-  --line-strong: rgba(232, 230, 225, 0.22);
-  --accent: #7B93FF;
-  --accent-hover: #9AACFF;
-  --on-accent: #0B0C0F;
+  --bg: #0c0d10;
+  --bg-warm: #12110f;
+  --surface: #15161a;
+  --surface-raised: #1b1d22;
+  --fg: #eceae6;
+  --muted: #a8a9ad;
+  --faint: #7e8088;
+  --line: rgba(236, 234, 230, 0.1);
+  --line-strong: rgba(236, 234, 230, 0.22);
+  --accent: #8ea0ff;
+  --accent-hover: #aebaff;
+  --accent-warm: #d6b48a;
+  --on-accent: #0c0d10;
   --success: #7BD88F;
   --danger: #FF9B9B;
-  --selection-bg: #7B93FF;
-  --selection-fg: #0B0C0F;
+  --selection-bg: #8ea0ff;
+  --selection-fg: #0c0d10;
 
   --font-family-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -118,16 +120,4 @@
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
-}
-
-@media (min-width: 40rem) {
-  :root {
-    --container-gutter: 2.5rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  :root {
-    --container-gutter: 4rem;
-  }
 }

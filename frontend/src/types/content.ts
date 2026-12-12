@@ -54,6 +54,7 @@ export interface ProjectSummary {
   year: number;
   cover_image: PublicAssetPath | null;
   is_featured: boolean;
+  live_url: string | null;
 }
 
 export interface ProjectImage {
@@ -69,7 +70,6 @@ export interface ProjectDetail extends ProjectSummary {
   features: string[];
   architecture: string;
   repo_url: string | null;
-  live_url: string | null;
   images: ProjectImage[];
   updated_at: string;
 }

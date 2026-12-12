@@ -36,28 +36,20 @@ export function EditorialHero({
       <div className="editorial-hero__inner">
         <div className="editorial-hero__main">
           <div className="editorial-hero__copy">
-            <p className="editorial-hero__eyebrow">{roleLabel}</p>
+            <p className="editorial-hero__eyebrow">
+              <span className="editorial-hero__eyebrow-line" aria-hidden="true" />
+              {roleLabel}
+            </p>
             <h1 className="editorial-hero__headline" tabIndex={-1}>
               <span className="editorial-hero__line">Building</span>
-              <span className="editorial-hero__line">Software</span>
+              <span className="editorial-hero__line">software</span>
               <span className="editorial-hero__line">
-                That <span className="editorial-hero__line--serif">Works.</span>
+                that <span className="editorial-hero__line--serif">works.</span>
               </span>
             </h1>
 
             <div className="editorial-hero__lower">
               <p className="editorial-hero__intro">{intro || headline}</p>
-
-              <div className="editorial-hero__meta">
-                <div className="editorial-hero__meta-item">
-                  <p className="editorial-hero__meta-value">{location || "Nepal"}</p>
-                  <p className="editorial-hero__meta-label">Based in</p>
-                </div>
-                <div className="editorial-hero__meta-item">
-                  <p className="editorial-hero__meta-value">Open</p>
-                  <p className="editorial-hero__meta-label">For opportunities</p>
-                </div>
-              </div>
 
               <div className="editorial-hero__actions">
                 <Link className="editorial-hero__cta" to={ctaTo}>
@@ -73,14 +65,30 @@ export function EditorialHero({
                   {availabilityNote || "Available for new projects"}
                 </p>
               </div>
+
+              <div className="editorial-hero__meta">
+                <div className="editorial-hero__meta-item">
+                  <p className="editorial-hero__meta-value">{location || "Nepal"}</p>
+                  <p className="editorial-hero__meta-label">Based in</p>
+                </div>
+                <div className="editorial-hero__meta-item">
+                  <p className="editorial-hero__meta-value">CS</p>
+                  <p className="editorial-hero__meta-label">Engineering focus</p>
+                </div>
+                <div className="editorial-hero__meta-item">
+                  <p className="editorial-hero__meta-value">7+</p>
+                  <p className="editorial-hero__meta-label">Projects built</p>
+                </div>
+              </div>
             </div>
           </div>
 
           <div className="editorial-hero__visual">
             <div className="editorial-hero__portrait-wrap">
               <div className="editorial-hero__portrait-bg" aria-hidden="true">
-                <span className="editorial-hero__circle editorial-hero__circle--lg" />
-                <span className="editorial-hero__circle editorial-hero__circle--sm" />
+                <span className="editorial-hero__ring editorial-hero__ring--lg" />
+                <span className="editorial-hero__ring editorial-hero__ring--sm" />
+                <span className="editorial-hero__glow" />
               </div>
               <figure className="editorial-hero__portrait">
                 <img
@@ -93,7 +101,7 @@ export function EditorialHero({
                 />
               </figure>
               <div className="editorial-hero__name-tag">
-                <span className="editorial-hero__name-tag-label">Portfolio</span>
+                <span className="editorial-hero__name-tag-label">Portfolio of</span>
                 <span className="editorial-hero__name-tag-value">{name}</span>
               </div>
             </div>
