@@ -58,14 +58,11 @@ export function HomePage() {
     return (
       <main id="main" tabIndex={-1}>
         <EditorialHero
-          bigWord="PORTFOLIO"
           roleLabel={data.headline}
           name={data.display_name}
           location={data.location}
-          websiteUrl="https://starhanglimbu.com.np"
-          headline={data.display_name}
+          headline={data.headline}
           intro={data.hero_intro}
-          availabilityNote={data.availability.note}
           ctaText="View work"
           ctaTo="/projects"
           portraitSrc={data.portrait}
@@ -73,7 +70,7 @@ export function HomePage() {
           socialLinks={portfolio.socialLinks}
         />
 
-        <section className="page-section">
+        <section className="page-section" id="selected-work">
           <SectionHeading
             action={<Link to="/projects">View all work</Link>}
             label="Selected work"
