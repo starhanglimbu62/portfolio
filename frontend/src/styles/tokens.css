@@ -7,6 +7,7 @@
   --surface: #FCFCFA;
   --surface-raised: #FFFFFF;
   --fg: #191A1C;
+  --fg-soft: #3F403D;
   --muted: #5F615D;
   --faint: #72746F;
   --line: #D8D7D2;
@@ -14,12 +15,15 @@
   --accent: #285F52;
   --accent-hover: #1E4A40;
   --accent-soft: #E7EFEC;
+  --accent-border: #B9CEC7;
   --on-accent: #F6F5F1;
   --success: #2E6B4F;
   --danger: #B54A3C;
   --focus: #285F52;
   --selection-bg: #D8E7E2;
   --selection-fg: #191A1C;
+  --header-bg: rgba(246, 245, 241, 0.92);
+  --note-bg: rgba(246, 245, 241, 0.88);
 
   /* Typography */
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -52,6 +56,33 @@
   --header-height: 4.25rem;
   --radius: 3px;
   --transition: 180ms ease;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #141513;
+  --bg-alt: #1A1B19;
+  --surface: #1C1D1B;
+  --surface-raised: #232422;
+  --fg: #E8E7E3;
+  --fg-soft: #C9CAC6;
+  --muted: #A7A8A3;
+  --faint: #8A8C87;
+  --line: #2F312E;
+  --line-strong: #4A4C48;
+  --accent: #84B8A5;
+  --accent-hover: #A3CCBD;
+  --accent-soft: #1E2A27;
+  --accent-border: #3A5A50;
+  --on-accent: #141513;
+  --success: #7CB08F;
+  --danger: #D47A6C;
+  --focus: #84B8A5;
+  --selection-bg: #2D4039;
+  --selection-fg: #E8E7E3;
+  --header-bg: rgba(20, 21, 19, 0.92);
+  --note-bg: rgba(20, 21, 19, 0.88);
 }
 
 @theme inline {
