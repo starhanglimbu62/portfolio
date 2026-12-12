@@ -16,7 +16,7 @@ export const portfolio: PortfolioContent = {
     career_interests:
       "Software Engineering, Backend Development, Full-Stack Development, AI Engineering, Machine Learning Engineering, and AI Integration.",
     location: "Nepal",
-    email: "",
+    email: "limbustarhang@gmail.com",
     availability: {
       status: "open",
       note: "Open to software engineering internships, junior full-stack/backend roles, and AI engineering opportunities.",
@@ -26,10 +26,22 @@ export const portfolio: PortfolioContent = {
   },
   socialLinks: [
     {
+      platform: "github",
+      label: "GitHub",
+      url: "https://github.com/starhanglimbu62",
+      icon_key: "github",
+    },
+    {
       platform: "linkedin",
       label: "LinkedIn",
       url: "https://www.linkedin.com/in/starhang-limbu/",
       icon_key: "linkedin",
+    },
+    {
+      platform: "instagram",
+      label: "Instagram",
+      url: "https://www.instagram.com/starhanglimbu/",
+      icon_key: "instagram",
     },
   ],
   skillCategories: [],
