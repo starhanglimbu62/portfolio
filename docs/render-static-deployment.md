@@ -11,10 +11,12 @@ authorize integrations, edit Cloudflare DNS, verify domains, or approve cutover.
 Do not share account credentials, API tokens, or recovery codes in chat or
 commit them to the repository. No code or script in this project changes DNS.
 
-Keep the current GitHub Pages site, root `index.html`, `CNAME`, and the ability
-to restore the existing DNS configuration until every cutover check below has
-passed. Save the current DNS values in the owner's own change record before
-editing them.
+The repository's root `CNAME` was removed at the owner's request to allow
+publishing without asserting the old GitHub Pages custom domain. No DNS records
+were changed. Keep the current Pages deployment, root `index.html`, and the
+ability to restore the existing DNS configuration until every cutover check
+below has passed. Save the current DNS values in the owner's own change record
+before editing them.
 
 ## Create and deploy the static site
 
@@ -141,8 +143,9 @@ the second should end on HTTPS. Cloudflare may challenge command-line clients,
 so a challenge response is inconclusive; repeat the check in a normal browser.
 
 Only after all checks pass may the owner disable the old Pages deployment or
-remove its legacy `CNAME`/root `index.html`, if appropriate. Those actions and
-all DNS changes remain owner decisions; this checklist does not perform them.
+remove its root `index.html`, if appropriate. The repository `CNAME` is already
+absent; changing DNS or disabling Pages remains an owner decision, and this
+checklist does not perform those actions.
 
 ## Official Render references
 

@@ -17,8 +17,9 @@ backend source, `docs/api.md`, and `docs/erd.md` remain available for local
 development and reference only.
 
 Render account authorization, Cloudflare DNS edits, custom-domain verification,
-TLS, redirects, and final cutover are owner-only actions. The root `index.html`,
-`CNAME`, and existing Pages deployment remain until those checks pass. See
+TLS, redirects, and final cutover are owner-only actions. The root `CNAME` was
+removed at the owner's request; the root `index.html`, existing Pages
+deployment, and DNS remain until those checks pass. See
 [`render-static-deployment.md`](render-static-deployment.md) for the current
 owner-run procedure. The old VPS steps later in this document are historical
 only and must not be used for the selected deployment.

@@ -16,9 +16,11 @@ models, API contract, and related docs remain in this repository as source and
 development reference only; they are not built or deployed with the static
 site. No Render credentials or DNS changes are handled by this repository.
 
-The root `index.html` and `CNAME` are legacy GitHub Pages files. Keep the
-existing Pages deployment available until the owner has verified the Render
-URL, custom domain, TLS, route fallback, and redirects.
+The root `index.html` is a legacy GitHub Pages file. The root `CNAME` was
+removed at the owner's request to allow publishing without asserting the old
+Pages custom domain. No DNS records were changed. Keep the existing Pages
+deployment and DNS rollback path until the Render custom domain, TLS, route
+fallback, and redirects are verified.
 
 ## Stack and repository layout
 
@@ -35,7 +37,7 @@ docs/
   render-static-deployment.md  Owner-run Render and domain cutover guide
   design.md                   Original design, with superseded backend deployment marked
   api.md, erd.md              Backend source reference
-index.html, CNAME             Legacy GitHub Pages files; retain until cutover
+index.html                    Legacy GitHub Pages file; retain until cutover
 ```
 
 ## Frontend development

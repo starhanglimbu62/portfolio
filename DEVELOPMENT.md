@@ -4,7 +4,7 @@ Project: Personal developer portfolio
 Owner: Star Hang Songmi Limbu
 Repository: https://github.com/starhanglimbu62/portfolio
 Domain: https://starhanglimbu.com.np
-Current status: static site configured; owner deployment and domain cutover pending
+Current status: Render static site deployed; custom-domain cutover pending
 Last updated: 2026-12-12
 
 ## Selected deployment (current)
@@ -14,11 +14,12 @@ The production target is a Render Static Site publishing `frontend/dist`.
 SPA rewrite. The current deployment guide is
 [`docs/render-static-deployment.md`](docs/render-static-deployment.md).
 
-Render account authorization, Cloudflare DNS edits, TLS/domain verification,
-and cutover are owner-only actions. They have not been performed by this
-repository or agent. Keep the existing GitHub Pages deployment and its rollback
-path until the Render URL, apex domain, `www` redirect, TLS, and direct-route
-refresh checks all pass.
+The Render site is live at `https://sorrybebe-portfolio.onrender.com`.
+Cloudflare DNS edits, TLS/domain verification, and cutover are owner-only
+actions and remain pending. The root `CNAME` was removed at the owner's request
+to allow publishing; no DNS records were changed. Keep the existing GitHub Pages
+deployment, root `index.html`, and DNS rollback path until the Render custom
+domain, `www` redirect, TLS, and direct-route refresh checks all pass.
 
 The Django/PostgreSQL backend and the original VPS deployment plan are retained
 as source and historical development reference only. They are not built or
@@ -30,7 +31,7 @@ does not block hosting; do not invent profile details, projects, or assets.
 | Workstream | Scope | Status |
 |---|---|---|
 | Frontend | Static React application, local data, routes, and SEO | Implemented; checks run with frontend scripts |
-| Render configuration | Static service, `frontend/dist`, SPA fallback | Defined in `render.yaml`; owner must create/deploy service |
+| Render configuration | Static service, `frontend/dist`, SPA fallback | Live at `https://sorrybebe-portfolio.onrender.com` |
 | Custom domain and cutover | Apex, `www`, TLS, rollback | Pending owner-authorized Render and Cloudflare actions |
 | Verified portfolio content | Profile, projects, CVs, certificates, contact details | Pending owner-supplied and verified sources |
 | Backend source | Django models/admin and local development configuration | Retained for reference; no deployed backend/API |
@@ -130,8 +131,9 @@ Django Admin from verified sources in Phase 7.
   persists data in a named volume.
 - CI uses PostgreSQL 17, runs Django checks, detects missing migrations, runs a
   production `check --deploy`, then runs the test suite.
-- The legacy `index.html` and `CNAME` remain in place so the domain stays live
-  until the owner completes and verifies the selected Render cutover.
+- The legacy `index.html` remains in place. The root `CNAME` was removed at the
+  owner's request; DNS remains unchanged until the owner completes and verifies
+  the selected Render cutover.
 
 ### Content models
 
@@ -213,6 +215,7 @@ Django Admin from verified sources in Phase 7.
 | 2026-12-11 | No `django-cors-headers`, no Axios, no state library, no icon package | Same-origin deployment, typed `fetch`, local hooks, local SVGs. |
 | 2026-12-11 | Django 5.2 LTS, React 19, React Router 7, Tailwind 4, Vite, Node 22 LTS in deployment | Stable versions, pinned at scaffold time. Local Node is 24; production uses 22 LTS. |
 | 2026-12-11 | Keep `index.html` and `CNAME` until cutover | Deleting them now would make the live domain return 404 during the build. |
+| 2026-12-12 | Remove the repository `CNAME` at the owner's request | Unblocks publishing without changing Cloudflare DNS; custom-domain cutover remains pending. |
 | 2026-12-11 | Cloudflare stays in front of the domain | It already proxies DNS. At cutover use an Origin Certificate and Full (strict) SSL. |
 | 2026-12-11 | Small custom `.env` loader instead of `python-dotenv` | The format needed is trivial, and the loader is tested. One dependency fewer. |
 | 2026-12-11 | Custom `DATABASE_URL` parser instead of `dj-database-url` | Supports the Unix socket needed by local verification and exposes only the options used here. |
