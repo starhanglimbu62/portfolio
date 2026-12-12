@@ -32,10 +32,10 @@ describe("route SEO metadata", () => {
     );
 
     await waitFor(() => {
-      expect(document.title).toBe("Home | Star Hang Limbu");
+      expect(document.title).toBe("Star Hang Limbu | Software Engineer");
       expectSeo(
-        "Home | Star Hang Limbu",
-        "Backend and full-stack engineering portfolio.",
+        "Star Hang Limbu | Software Engineer",
+        "Portfolio of Star Hang Limbu — computer engineering student building web, backend, and AI projects.",
         "/",
       );
     });

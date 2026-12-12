@@ -10,7 +10,7 @@ afterEach(() => {
 
 describe("route metadata", () => {
   it.each([
-    ["/", "Home | Star Hang Limbu", "Backend and full-stack engineering portfolio."],
+    ["/", "Star Hang Limbu | Software Engineer", "Portfolio of Star Hang Limbu — computer engineering student building web, backend, and AI projects."],
     ["/projects", "Work | Star Hang Limbu", "Selected project work by Star Hang Limbu."],
     ["/projects/example", "Project | Star Hang Limbu", "Project details from Star Hang Limbu's portfolio."],
     ["/about", "About | Star Hang Limbu", "About Star Hang Limbu and his engineering focus."],

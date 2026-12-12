@@ -11,15 +11,13 @@ export function NotFoundPage() {
   });
 
   return (
-    <main id="main" tabIndex={-1}>
-      <section className="not-found page-section">
-        <p className="eyebrow">404</p>
-        <h1 tabIndex={-1}>Page not found</h1>
-        <p>The page you requested does not exist.</p>
-        <Link className="primary-link" to="/">
-          Return home
-        </Link>
-      </section>
+    <main id="main" tabIndex={-1} className="page-section not-found-page">
+      <p className="eyebrow">404</p>
+      <h1 tabIndex={-1}>Page not found</h1>
+      <p>The page you requested does not exist, or it may have moved.</p>
+      <Link className="primary-link" to="/">
+        Return home
+      </Link>
     </main>
   );
 }

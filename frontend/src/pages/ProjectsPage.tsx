@@ -39,6 +39,9 @@ export function ProjectsPage() {
       <header className="page-title">
         <p className="eyebrow">Selected work</p>
         <h1 tabIndex={-1}>Projects</h1>
+        <p className="page-intro">
+          A collection of web, backend, and AI/ML projects. Each one includes the problem, my contribution, and the technical details.
+        </p>
       </header>
 
       <CategoryFilter
@@ -49,8 +52,8 @@ export function ProjectsPage() {
       {projectPage.items.length ? (
         <>
           <div className="project-card-grid">
-            {projectPage.items.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            {projectPage.items.map((project, index) => (
+              <ProjectCard key={project.slug} project={project} index={index} />
             ))}
           </div>
           {projectPage.pageCount > 1 ? (
