@@ -55,7 +55,7 @@ ASGI_APPLICATION = "config.asgi.application"
 
 DATABASES = {"default": parse_database_url(require_env("DATABASE_URL"))}
 
-DJANGO_TRUST_X_FORWARDED_FOR = False
+DJANGO_TRUSTED_PROXY_IPS = ()
 
 CACHES = {
     "default": {

@@ -169,8 +169,8 @@ class ContactApiTests(TestCase):
             str(settings.BASE_DIR / "cache"),
         )
 
-    @override_settings(DJANGO_TRUST_X_FORWARDED_FOR=True)
-    def test_production_throttle_uses_edge_overwritten_real_ip(self):
+    @override_settings(DJANGO_TRUSTED_PROXY_IPS=("10.0.0.2",))
+    def test_trusted_proxy_throttle_uses_real_ip_header(self):
         response = self.client.post(
             "/api/contact/",
             data=self.valid_payload(),

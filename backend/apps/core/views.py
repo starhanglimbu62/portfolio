@@ -24,11 +24,12 @@ class ContactSubmissionThrottle:
     limit = 5
 
     def get_ident(self, request):
-        if settings.DJANGO_TRUST_X_FORWARDED_FOR:
+        remote_addr = request.META.get("REMOTE_ADDR", "")
+        if remote_addr in settings.DJANGO_TRUSTED_PROXY_IPS:
             real_ip = request.META.get("HTTP_X_REAL_IP")
             if real_ip:
                 return real_ip.strip()
-        return request.META.get("REMOTE_ADDR", "unknown")
+        return remote_addr or "unknown"
 
     def allow_request(self, request, ident=None):
         ident = ident or self.get_ident(request)
