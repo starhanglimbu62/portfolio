@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import type { ProjectCategory } from "../types/api";
+import type { ProjectCategory } from "../types/content";
 
 export function CategoryFilter({
   categories,

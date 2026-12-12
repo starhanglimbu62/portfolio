@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
-import type { Profile } from "../types/api";
+import type { Profile } from "../types/content";
 import { MobileMenu } from "./MobileMenu";
 import { MenuIcon } from "./icons/MenuIcon";
 

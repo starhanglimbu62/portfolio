@@ -1,4 +1,4 @@
-import type { CVDocument } from "../types/api";
+import type { CVDocument } from "../types/content";
 import { PdfDialog } from "./PdfDialog";
 
 function formatUpdatedDate(value: string) {
@@ -8,8 +8,6 @@ function formatUpdatedDate(value: string) {
 }
 
 export function CvCard({ cv }: { cv: CVDocument }) {
-  const downloadUrl = `/api/cvs/${encodeURIComponent(cv.slug)}/download/`;
-
   return (
     <article className="cv-card">
       <p className="eyebrow">{cv.target_role}</p>
@@ -25,13 +23,13 @@ export function CvCard({ cv }: { cv: CVDocument }) {
         <div className="cv-card__actions">
           <PdfDialog
             downloadLabel="Download PDF"
-            downloadUrl={downloadUrl}
+            downloadUrl={cv.file}
             fileType="pdf"
             fileUrl={cv.file}
             title={cv.title}
             triggerLabel={`Preview ${cv.title}`}
           />
-          <a className="primary-link" download href={downloadUrl}>
+          <a className="primary-link" download href={cv.file}>
             Download CV
           </a>
         </div>

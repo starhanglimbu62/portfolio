@@ -4,23 +4,39 @@ Project: Personal developer portfolio
 Owner: Star Hang Songmi Limbu
 Repository: https://github.com/starhanglimbu62/portfolio
 Domain: https://starhanglimbu.com.np
-Current phase: 2 complete, awaiting review
-Last updated: 2026-12-11
+Current status: static site configured; owner deployment and domain cutover pending
+Last updated: 2026-12-12
 
-## Status
+## Selected deployment (current)
 
-| Phase | Scope | Status |
+The production target is a Render Static Site publishing `frontend/dist`.
+`render.yaml` defines the frontend root, exact build command, publish path, and
+SPA rewrite. The current deployment guide is
+[`docs/render-static-deployment.md`](docs/render-static-deployment.md).
+
+Render account authorization, Cloudflare DNS edits, TLS/domain verification,
+and cutover are owner-only actions. They have not been performed by this
+repository or agent. Keep the existing GitHub Pages deployment and its rollback
+path until the Render URL, apex domain, `www` redirect, TLS, and direct-route
+refresh checks all pass.
+
+The Django/PostgreSQL backend and the original VPS deployment plan are retained
+as source and historical development reference only. They are not built or
+deployed with the selected static site. Empty or unavailable verified content
+does not block hosting; do not invent profile details, projects, or assets.
+
+## Project status
+
+| Workstream | Scope | Status |
 |---|---|---|
-| 0 | Design, ERD, API contract, this log | Complete and approved |
-| 1 | Django skeleton, environment, PostgreSQL, health endpoint, CI | Complete and approved |
-| 2 | Models, admin, migrations, upload validators | Complete, awaiting review |
-| 3 | Read-only public API | Not started |
-| 4 | Contact endpoint and spam protection | Not started |
-| 5 | Frontend foundation and design system | Not started |
-| 6 | Pages | Not started |
-| 7 | Real content and assets | Not started |
-| 8 | Production deployment and cutover | Not started |
-| 9 | QA, accessibility, performance, security | Not started |
+| Frontend | Static React application, local data, routes, and SEO | Implemented; checks run with frontend scripts |
+| Render configuration | Static service, `frontend/dist`, SPA fallback | Defined in `render.yaml`; owner must create/deploy service |
+| Custom domain and cutover | Apex, `www`, TLS, rollback | Pending owner-authorized Render and Cloudflare actions |
+| Verified portfolio content | Profile, projects, CVs, certificates, contact details | Pending owner-supplied and verified sources |
+| Backend source | Django models/admin and local development configuration | Retained for reference; no deployed backend/API |
+
+The historical backend phases below record how the source was built. They are
+not the active production roadmap.
 
 ## Phase 1 deliverables
 
@@ -43,7 +59,9 @@ Last updated: 2026-12-11
 | `.gitignore` | Environment files, Python, Django artifacts, and future frontend output |
 | `README.md` | Setup and test instructions |
 
-No serializers, public content endpoints, or frontend files exist yet.
+At the end of Phase 2, no serializers or public content endpoints existed.
+Frontend work was added later; the backend API remains absent and is not part
+of the selected deployment.
 
 ## Phase 2 deliverables
 
@@ -113,7 +131,7 @@ Django Admin from verified sources in Phase 7.
 - CI uses PostgreSQL 17, runs Django checks, detects missing migrations, runs a
   production `check --deploy`, then runs the test suite.
 - The legacy `index.html` and `CNAME` remain in place so the domain stays live
-  until Phase 8.
+  until the owner completes and verifies the selected Render cutover.
 
 ### Content models
 
@@ -207,26 +225,27 @@ Django Admin from verified sources in Phase 7.
 | 2026-12-11 | No `ProjectImage` standalone admin | Gallery images only make sense inside their project; the inline keeps the relationship explicit. |
 | 2026-12-11 | No proficiency or rating fields | The source data does not support scores, percentages, or skill levels. |
 
-## Repository operations
+## Historical repository operations (2026-12-11)
 
 - Renamed the GitHub repository to `starhanglimbu62/portfolio`.
 - Updated the local `origin` remote to
   `https://github.com/starhanglimbu62/portfolio.git`.
 - Verified GitHub Pages still reports the `starhanglimbu.com.np` custom domain.
 - Left `index.html` and `CNAME` untouched.
-- Phase 0 and Phase 1 changes are uncommitted for review. The CI workflow has
-  not run on GitHub yet because nothing was pushed.
+- The original log recorded Phases 0 and 1 as uncommitted and CI as not yet run.
+  That is historical status; use the current GitHub workflow and `git status`
+  for present repository state.
 
 Note: `https://starhanglimbu.com.np/` returns a Cloudflare bot challenge to
 command-line clients (`cf-mitigated: challenge`). That is expected for `curl`
 and is not evidence that the site is down. Verify in a browser before cutover.
 
-## Environment audit
+## Environment audit (2026-12-11 snapshot)
 
 | Tool | Status |
 |---|---|
 | Python | 3.12.3 installed |
-| Node.js | 24.17.0 installed; frontend starts in Phase 5 |
+| Node.js | 24.17.0 installed; frontend work was planned for Phase 5 |
 | npm | 11.13.0 installed |
 | Git | Available |
 | GitHub CLI | Authenticated as `starhanglimbu62` |
@@ -280,7 +299,8 @@ registration, singleton guards, contact actions, slugs, and file links.
 
 ## Open content questions
 
-These block Phase 7 and parts of Phase 6. They do not block Phases 3-5.
+These are publication blockers for the affected content only. The static site
+remains deployable with its existing deliberate empty states.
 
 ### Project mapping
 
@@ -324,37 +344,21 @@ text.
 
 | Issue | Impact | Mitigation |
 |---|---|---|
-| Docker and system PostgreSQL absent | Compose and PostgreSQL 17 were not executed locally | Verified on PostgreSQL 16.2; CI uses PostgreSQL 17 |
-| CI not yet run on GitHub | Workflow syntax is unverified by GitHub | First push will run it; inspect the result before Phase 2 is considered closed |
-| CI production check needs to stay green | A settings change could break deployability | The workflow runs `check --deploy` with production settings |
-| SPA metadata not seen by non-JS crawlers | Lower SEO for project pages | Per-route meta, sitemap, prerender later if needed |
-| PDF preview unreliable on iOS | Recruiters may not see inline preview | Always show a download button |
-| Single VPS, no redundancy | Downtime if the host fails | Tested backups and restore drill in Phase 8 |
-| Contact email depends on SMTP | Notification may fail | Store the message first; admin inbox is authoritative |
-| Cloudflare proxy + origin certificate | TLS misconfiguration at cutover | Use an Origin Certificate and Full (strict), test before DNS switch |
-| GitHub Pages still active | Old page served until cutover | Disable Pages only after the new stack passes smoke tests |
-| No public content API yet | The frontend cannot fetch content | Phase 3 |
+| Missing verified content | Some portfolio sections remain empty | Add only owner-provided, reviewed sources; empty states are intentional |
+| SPA metadata is client-side | Crawlers that do not execute JavaScript may miss route metadata | Root metadata is in `frontend/index.html`; routes set metadata with `useSeo` |
+| Legacy Django APIs and contact flow are not deployed | Backend endpoints/admin are unavailable on the public site | Backend files and `docs/api.md` are source reference only; the static site has no runtime API |
+| GitHub Pages remains the rollback target until cutover succeeds | Removing it early could make the domain unavailable | Follow the owner-run checklist; retain Pages and old DNS values until all checks pass |
+| Render custom domain, TLS, and redirect are unverified | Apex/`www` cutover is not complete | Owner verifies Render status and browser/direct-route checks before retiring Pages |
 
-## Next phase requirements
+## Deferred backend source work (not part of deployment)
 
-Phase 3 starts after Phase 2 is approved. Docker is not strictly required for
-tests because a PostgreSQL server is already available, but installing it is
-recommended for production parity.
+The original plan to add a public Django API and contact endpoint is deferred
+and is not a prerequisite for the static portfolio. `backend/`, `docs/api.md`,
+`docs/erd.md`, Django migrations, and their local tests remain as reference
+material. Do not create a Render web service, database, disk, or backend
+secrets for the selected static deployment.
 
-Phase 3 scope:
-
-- Add read-only serializers for profile, social links, skills, projects,
-  certifications, education, experience, and CV metadata.
-- Expose the endpoints and response shapes in `docs/api.md`.
-- Use `select_related` and `prefetch_related` to avoid query-per-row reads.
-- Hide inactive CVs and inactive social links from every public response.
-- Keep project gallery images, features, and tech stack nested in project
-  detail responses; keep list responses narrow.
-- Add serializer and endpoint tests for ordering, inactive filtering, 404s,
-  query counts, and JSON-only responses.
-- Stop before the contact submission endpoint and before frontend work.
-
-## Useful commands
+## Backend source-only local commands
 
 ```bash
 # Database
@@ -369,7 +373,7 @@ python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py test
 
-# Production configuration check
+# Legacy production-settings validation only; this does not deploy the backend
 DJANGO_SETTINGS_MODULE=config.settings.prod \
 DJANGO_SECRET_KEY='replace-with-at-least-50-characters' \
 DJANGO_ALLOWED_HOSTS='starhanglimbu.com.np' \
@@ -388,3 +392,7 @@ python manage.py check --deploy
 - 2026-12-11: Phase 2 complete. Eleven content models, admin configuration,
   upload validators, initial migrations, Pillow dependency, and 100 passing
   tests. No fixture or invented content was added.
+- 2026-12-12: Selected the Render Static Site deployment; documented the
+  owner-run domain/cutover procedure and retained the Django/VPS work as
+  non-deployed backend source reference. No Render authorization or DNS change
+  was performed.

@@ -1,4 +1,4 @@
-import type { Certification } from "../types/api";
+import type { Certification } from "../types/content";
 import { PdfDialog } from "./PdfDialog";
 
 const today = new Date();

@@ -3,8 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { useApi } from "./hooks/useApi";
-import type { Profile, SocialLink } from "./types/api";
+import { portfolio } from "./data/portfolio";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -38,13 +37,9 @@ function RouteFocusManager() {
 }
 
 export default function App() {
-  const profile = useApi<Profile>("/api/profile/");
-  const socialLinks = useApi<SocialLink[]>("/api/social-links/");
-  const profileData = profile.error ? null : profile.data;
-
   return (
     <>
-      <Header profile={profileData} />
+      <Header profile={portfolio.profile} />
       <RouteFocusManager />
       <Routes>
         <Route element={<HomePage />} path="/" />
@@ -56,7 +51,7 @@ export default function App() {
         <Route element={<ContactPage />} path="/contact" />
         <Route element={<NotFoundPage />} path="*" />
       </Routes>
-      <Footer profile={profileData} socialLinks={socialLinks.data ?? []} />
+      <Footer profile={portfolio.profile} socialLinks={portfolio.socialLinks} />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import type { Profile, SocialLink } from "../types/api";
+import type { Profile, SocialLink } from "../types/content";
 import { SocialLinks } from "./SocialLinks";
 import { ArrowUpRight } from "./icons/ArrowUpRight";
 

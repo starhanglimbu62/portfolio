@@ -1,4 +1,4 @@
-import type { SocialLink } from "../types/api";
+import type { SocialLink } from "../types/content";
 import { SocialIcon } from "./icons/SocialIcon";
 
 export function SocialLinks({ links }: { links: SocialLink[] }) {

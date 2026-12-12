@@ -1,48 +1,70 @@
 # Portfolio
 
-Personal developer portfolio for **Star Hang Songmi Limbu** — backend,
-full-stack, and AI/ML work.
+Personal developer portfolio for **Star Hang Songmi Limbu**.
 
-The site is being rebuilt from scratch. The old GitHub Pages page remains in
-`index.html`, and `CNAME` still belongs to Pages, until the new stack is
-deployed. Do not delete either file before DNS cutover.
+## Current deployment
 
-## Status
+The selected production target is a Render Static Site built from the React
+frontend. It publishes `frontend/dist` and uses an SPA rewrite to serve
+`index.html` for client-side routes. The Render Blueprint is in `render.yaml`;
+owner-only Render and Cloudflare setup, domain verification, TLS, redirects,
+and cutover checks are documented in
+[`docs/render-static-deployment.md`](docs/render-static-deployment.md).
 
-Phase 2 complete: backend skeleton, content models, Django Admin, upload
-validation, initial migrations, and the health endpoint. There is no public
-content API or frontend yet.
+The former VPS/Django production design is superseded. The Django backend,
+models, API contract, and related docs remain in this repository as source and
+development reference only; they are not built or deployed with the static
+site. No Render credentials or DNS changes are handled by this repository.
 
-## Stack
+The root `index.html` and `CNAME` are legacy GitHub Pages files. Keep the
+existing Pages deployment available until the owner has verified the Render
+URL, custom domain, TLS, route fallback, and redirects.
 
-- Backend: Python 3.12, Django 5.2 LTS, Django REST Framework, PostgreSQL 17
-- Frontend, from Phase 5: React 19, TypeScript, Vite, Tailwind CSS 4,
-  React Router 7
-- Production: Caddy, Gunicorn, Docker Compose, Cloudflare in front of one VPS
+## Stack and repository layout
 
-## Repository layout
+- Frontend: React 19, TypeScript, Vite 8, React Router 7, Tailwind CSS 4.
+- Selected hosting: Render Static Site; Cloudflare remains the DNS provider.
+- Backend reference only: Django 5.2, Django REST Framework, PostgreSQL.
 
+```text
+frontend/          Static React application and local portfolio data
+render.yaml        Render Static Site Blueprint (frontend/dist + SPA rewrite)
+backend/           Retained Django source; not part of the production deploy
+deploy/            Local backend development setup
+docs/
+  render-static-deployment.md  Owner-run Render and domain cutover guide
+  design.md                   Original design, with superseded backend deployment marked
+  api.md, erd.md              Backend source reference
+index.html, CNAME             Legacy GitHub Pages files; retain until cutover
 ```
-backend/
-  config/          settings split into base, dev, and prod
-  apps/core/       profile, social links, contact submissions, health endpoint
-  apps/portfolio/  skills, projects, certifications, education, experience, CVs
-  requirements/    pinned base, dev, and production dependencies
-  Dockerfile       non-root production image
-deploy/
-  compose.dev.yml  local PostgreSQL 17
-docs/              design, ERD, and API contract
-.github/           CI
-index.html         legacy page, kept until cutover
-CNAME              legacy GitHub Pages domain, kept until cutover
+
+## Frontend development
+
+Requirements: Node.js and npm.
+
+```bash
+cd frontend
+npm ci
+npm run dev
 ```
 
-## Local development
+Run the frontend checks and production build with:
 
-Requirements: Python 3.12+ and PostgreSQL 17. Docker is optional but matches the
-production database version.
+```bash
+cd frontend
+npm test -- --run
+npm run lint
+npm run typecheck
+npm run build
+```
 
-1. Create the environment file:
+## Backend source reference (not deployed)
+
+The following instructions are for local work on the retained Django source;
+they do not describe the selected production deployment. Requirements:
+Python 3.12+ and PostgreSQL 17 (Docker is optional).
+
+1. Create a local environment file and a development-only secret:
 
    ```bash
    cp .env.example .env
@@ -64,7 +86,7 @@ production database version.
    sudo -u postgres createdb -O portfolio portfolio
    ```
 
-3. Install and run the backend:
+3. Install and run the backend source:
 
    ```bash
    python3 -m venv backend/.venv
@@ -75,33 +97,21 @@ production database version.
    python manage.py runserver
    ```
 
-4. Check the API:
+   Django Admin is at `http://127.0.0.1:8000/admin/`; create an account with
+   `python manage.py createsuperuser`.
+
+4. Run its local checks (requires PostgreSQL and permission to create a test
+   database):
 
    ```bash
-   curl http://127.0.0.1:8000/api/health/
-   # {"status":"ok"}
+   python manage.py check
+   python manage.py makemigrations --check --dry-run
+   python manage.py test
    ```
-
-   Django Admin is at `http://127.0.0.1:8000/admin/`. Create an account with
-   `python manage.py createsuperuser`, then add the profile row before the
-   public site can use it.
-
-## Tests
-
-```bash
-source backend/.venv/bin/activate
-cd backend
-python manage.py check
-python manage.py makemigrations --check --dry-run
-python manage.py test
-```
-
-Tests require a running PostgreSQL instance and permission to create a test
-database. SQLite is not supported.
 
 ## Documentation
 
-- `docs/design.md` — visual system, architecture, deployment, phases
-- `docs/erd.md` — models, constraints, upload validation, admin behaviour
-- `docs/api.md` — endpoint contract and error shapes
-- `DEVELOPMENT.md` — current status, decisions, verification, and blockers
+- `DEVELOPMENT.md` — current static deployment status and backend source log
+- `docs/render-static-deployment.md` — exact Render setup and owner-run cutover
+- `docs/design.md` — original design with superseded deployment marked
+- `docs/erd.md`, `docs/api.md` — retained backend source reference

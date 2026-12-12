@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import type { ProjectSummary } from "../types/api";
+import type { ProjectSummary } from "../types/content";
 import { ArrowUpRight } from "./icons/ArrowUpRight";
 
 export function ProjectIndex({

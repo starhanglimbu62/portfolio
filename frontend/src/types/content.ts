@@ -1,3 +1,9 @@
+export type PublicAssetPath = `/${string}`;
+
+export function isPublicAssetPath(value: string): value is PublicAssetPath {
+  return value.startsWith("/") && !value.startsWith("//") && !value.includes("\\");
+}
+
 export interface Profile {
   full_name: string;
   display_name: string;
@@ -13,7 +19,7 @@ export interface Profile {
     status: string;
     note: string;
   };
-  portrait: string | null;
+  portrait: PublicAssetPath | null;
   updated_at: string;
 }
 
@@ -46,12 +52,12 @@ export interface ProjectSummary {
   category: ProjectCategory;
   tech_stack: string[];
   year: number;
-  cover_image: string | null;
+  cover_image: PublicAssetPath | null;
   is_featured: boolean;
 }
 
 export interface ProjectImage {
-  image: string;
+  image: PublicAssetPath;
   alt_text: string;
   caption: string;
 }
@@ -68,20 +74,13 @@ export interface ProjectDetail extends ProjectSummary {
   updated_at: string;
 }
 
-export interface PaginatedResponse<T> {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: T[];
-}
-
 export interface Certification {
   title: string;
   issuer: string;
   issue_date: string;
   expiry_date: string | null;
   credential_url: string | null;
-  file: string | null;
+  file: PublicAssetPath | null;
   file_type: "image" | "pdf" | null;
   is_featured: boolean;
 }
@@ -91,8 +90,7 @@ export interface CVDocument {
   title: string;
   description: string;
   target_role: string;
-  file: string | null;
-  download_url: string;
+  file: PublicAssetPath | null;
   version: string;
   updated_at: string;
 }
@@ -120,10 +118,14 @@ export interface Experience {
   highlights: string[];
 }
 
-export interface ContactSubmission {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-  website: string;
+export interface PortfolioContent {
+  profile: Profile | null;
+  socialLinks: SocialLink[];
+  skillCategories: SkillCategory[];
+  projectCategories: ProjectCategory[];
+  projects: ProjectDetail[];
+  certifications: Certification[];
+  cvs: CVDocument[];
+  education: Education[];
+  experience: Experience[];
 }

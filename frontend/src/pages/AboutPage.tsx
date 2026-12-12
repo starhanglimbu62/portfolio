@@ -1,14 +1,10 @@
 import { useLocation } from "react-router-dom";
 
 import { EmptyState } from "../components/EmptyState";
-import { LoadingState } from "../components/LoadingState";
 import { SectionHeading } from "../components/SectionHeading";
 import { Timeline } from "../components/Timeline";
-import { useApi } from "../hooks/useApi";
+import { portfolio } from "../data/portfolio";
 import { useSeo } from "../hooks/useSeo";
-import { ErrorState } from "../components/ErrorState";
-import { ApiError } from "../lib/api";
-import type { Education, Experience, Profile, SkillCategory } from "../types/api";
 
 export function AboutPage() {
   const { pathname } = useLocation();
@@ -18,52 +14,7 @@ export function AboutPage() {
     canonical: pathname,
   });
 
-  const profile = useApi<Profile>("/api/profile/");
-  const skills = useApi<SkillCategory[]>("/api/skill-categories/");
-  const education = useApi<Education[]>("/api/education/");
-  const experience = useApi<Experience[]>("/api/experience/");
-
-  if (
-    profile.isLoading ||
-    skills.isLoading ||
-    education.isLoading ||
-    experience.isLoading
-  ) {
-    return (
-      <main id="main" tabIndex={-1}>
-        <LoadingState label="Loading about" />
-      </main>
-    );
-  }
-
-  if (
-    profile.error &&
-    !(profile.error instanceof ApiError && profile.error.status === 404)
-  ) {
-    return (
-      <main id="main" tabIndex={-1}>
-        <h1 tabIndex={-1}>About</h1>
-        <ErrorState message="Profile could not be loaded." onRetry={profile.retry} />
-      </main>
-    );
-  }
-
-  if (!profile.data) {
-    return (
-      <main id="main" tabIndex={-1}>
-        <h1 tabIndex={-1}>About</h1>
-        <EmptyState
-          title="Profile not available"
-          message="Profile information has not been configured yet."
-        />
-      </main>
-    );
-  }
-
-  const data = profile.data;
-  const skillCategories = skills.data ?? [];
-  const educationData = education.data ?? [];
-  const experienceData = experience.data ?? [];
+  const { profile, skillCategories, education, experience } = portfolio;
 
   return (
     <main id="main" tabIndex={-1}>
@@ -73,36 +24,46 @@ export function AboutPage() {
       </section>
 
       <section className="page-section about-content">
-        {data.about ? <p className="prose prose--lead">{data.about}</p> : (
-          <EmptyState title="Biography not available" message="A profile biography has not been added yet." />
+        {profile ? (
+          <>
+            {profile.about ? <p className="prose prose--lead">{profile.about}</p> : (
+              <EmptyState
+                title="Biography not available"
+                message="A profile biography has not been added yet."
+              />
+            )}
+            <div className="about-grid">
+              {profile.philosophy ? (
+                <article>
+                  <p className="eyebrow">Philosophy</p>
+                  <p>{profile.philosophy}</p>
+                </article>
+              ) : null}
+              {profile.current_focus ? (
+                <article>
+                  <p className="eyebrow">Current focus</p>
+                  <p>{profile.current_focus}</p>
+                </article>
+              ) : null}
+              {profile.career_interests ? (
+                <article>
+                  <p className="eyebrow">Career interests</p>
+                  <p>{profile.career_interests}</p>
+                </article>
+              ) : null}
+            </div>
+          </>
+        ) : (
+          <EmptyState
+            title="Profile not available"
+            message="Profile information has not been added yet."
+          />
         )}
-        <div className="about-grid">
-          {data.philosophy ? (
-            <article>
-              <p className="eyebrow">Philosophy</p>
-              <p>{data.philosophy}</p>
-            </article>
-          ) : null}
-          {data.current_focus ? (
-            <article>
-              <p className="eyebrow">Current focus</p>
-              <p>{data.current_focus}</p>
-            </article>
-          ) : null}
-          {data.career_interests ? (
-            <article>
-              <p className="eyebrow">Career interests</p>
-              <p>{data.career_interests}</p>
-            </article>
-          ) : null}
-        </div>
       </section>
 
       <section className="page-section">
         <SectionHeading label="Skills" title="Skills" />
-        {skills.error ? (
-          <ErrorState message="Skills could not be loaded." onRetry={skills.retry} />
-        ) : skillCategories.length ? (
+        {skillCategories.length ? (
           <div className="skill-groups">
             {skillCategories.map((category) => (
               <article key={category.slug}>
@@ -118,18 +79,20 @@ export function AboutPage() {
 
       <section className="page-section">
         <SectionHeading label="Timeline" title="Education" />
-        {education.error ? (
-          <ErrorState message="Education could not be loaded." onRetry={education.retry} />
-        ) : educationData.length ? null : (
-          <EmptyState title="No education yet" message="Education entries have not been added yet." />
-        )}
-        {experience.error ? (
-          <ErrorState message="Experience could not be loaded." onRetry={experience.retry} />
-        ) : experienceData.length ? null : (
-          <EmptyState title="No experience yet" message="Experience entries have not been added yet." />
-        )}
-        {educationData.length || experienceData.length ? (
-          <Timeline education={educationData} experience={experienceData} />
+        {!education.length ? (
+          <EmptyState
+            title="No education yet"
+            message="Education entries have not been added yet."
+          />
+        ) : null}
+        {!experience.length ? (
+          <EmptyState
+            title="No experience yet"
+            message="Experience entries have not been added yet."
+          />
+        ) : null}
+        {education.length || experience.length ? (
+          <Timeline education={education} experience={experience} />
         ) : null}
       </section>
     </main>

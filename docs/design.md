@@ -1,10 +1,27 @@
 # Portfolio Design and Architecture
 
-Status: Approved
+Status: Approved as the original design; its backend runtime and VPS deployment
+are superseded by the selected static deployment below.
 Owner: Star Hang Songmi Limbu
 Repository: `starhanglimbu62/portfolio`
 Domain: `starhanglimbu.com.np`
 Date: 2026-12-11
+
+## Current deployment decision
+
+This document records the original Django-backed design. The selected
+production site is now a Render Static Site built from `frontend/`, publishing
+`dist/` with an SPA rewrite. It uses version-controlled frontend data and does
+not deploy Django, PostgreSQL, a contact API, or backend media storage. The
+backend source, `docs/api.md`, and `docs/erd.md` remain available for local
+development and reference only.
+
+Render account authorization, Cloudflare DNS edits, custom-domain verification,
+TLS, redirects, and final cutover are owner-only actions. The root `index.html`,
+`CNAME`, and existing Pages deployment remain until those checks pass. See
+[`render-static-deployment.md`](render-static-deployment.md) for the current
+owner-run procedure. The old VPS steps later in this document are historical
+only and must not be used for the selected deployment.
 
 ## 1. Intent
 
@@ -36,7 +53,7 @@ Success criteria:
 
 ## 3. Goals, non-goals, anti-goals
 
-### Goals
+### Original goals (backend deployment superseded)
 
 - Minimal, professional, all-dark editorial design.
 - PostgreSQL-backed content managed entirely through Django Admin.
@@ -45,7 +62,7 @@ Success criteria:
 - Production deployment on a single VPS with HTTPS, backups, and media persistence.
 - Maintainable code that Star can explain line by line.
 
-### Non-goals
+### Original non-goals
 
 - No user accounts, comments, likes, or newsletter.
 - No blog engine, CMS beyond Django Admin, or WYSIWYG editor.
@@ -62,7 +79,7 @@ Success criteria:
 - Scroll hijacking, custom cursors, magnetic buttons, or a preloader.
 - Adding libraries that the site does not measurably need.
 
-## 4. Constraints
+## 4. Original constraints (historical)
 
 - Fixed stack: Python, Django, Django REST Framework, PostgreSQL, React,
   TypeScript, Tailwind CSS, React Router, REST/JSON.
@@ -264,15 +281,17 @@ Navigation: Work, About, Certifications, CV, Contact. The wordmark returns home.
 
 - Static base metadata in `index.html`: title, description, canonical, OG tags.
 - `useSeo` hook sets per-route title, description, canonical, and OG tags.
-- `django.contrib.sitemaps` serves `/sitemap.xml` including project URLs.
-- `robots.txt` served statically and points to the sitemap.
+- A Django sitemap endpoint was part of the original backend design; it is not
+  part of the selected static deployment.
+- Route-specific canonical and Open Graph URLs use the apex domain. No
+  `/api/` sitemap endpoint is required for the static portfolio.
 - Known limitation: crawlers that do not execute JavaScript will not see
   per-project metadata. Google does execute it. Prerendering is deferred unless
   search visibility proves insufficient.
 
 ## 7. Architecture
 
-### 7.1 Topology
+### 7.1 Original backend topology (not deployed)
 
 ```
 Internet
@@ -293,7 +312,11 @@ One origin. No cross-origin requests in production. The Vite dev server proxies
 `/api`, `/media`, and `/admin` to Django, so the browser still sees one origin in
 development. This removes the need for `django-cors-headers` entirely.
 
-### 7.2 Decisions
+This topology is retained to explain the backend source only. The deployed
+topology is Render's static CDN serving the React build; there is no Django
+origin or database in the request path.
+
+### 7.2 Original backend decisions (reference only)
 
 | Decision | Reason | Consequence |
 |---|---|---|
@@ -313,7 +336,7 @@ development. This removes the need for `django-cors-headers` entirely.
 | Caddy instead of Nginx | Automatic TLS, 30-line config, built-in compression. | One edge process instead of Nginx + Certbot. |
 | Single VPS | Required all-in-one hosting. | Single point of failure; backups and a restore drill required. |
 
-### 7.3 Why no authentication for content
+### 7.3 Backend source authentication design (not deployed)
 
 There is exactly one editor. Building JWT auth, token refresh, and a second admin
 UI would duplicate Django Admin and add attack surface. Public endpoints are
@@ -323,7 +346,7 @@ session auth, CSRF protection, and staff permissions.
 The contact endpoint is the only public `POST`. It is protected by a honeypot,
 strict validation, and a 5-per-hour per-IP throttle.
 
-### 7.4 Media
+### 7.4 Backend source media design (not deployed)
 
 - Uploads go to `MEDIA_ROOT`, mounted as a Docker volume.
 - Caddy serves `/media/*` directly with long cache headers for immutable files.
@@ -332,25 +355,23 @@ strict validation, and a 5-per-hour per-IP throttle.
 - Filenames are never trusted; Django generates stored names.
 - Backup covers PostgreSQL and the media volume together.
 
-### 7.5 Contact delivery
+### 7.5 Backend source contact design (not deployed)
 
 Messages are written to PostgreSQL first. Email notification is optional and
 configured through environment variables. A mail failure must never lose a
 submission. No Celery: SMTP send happens synchronously with a short timeout, or
 is disabled in favour of the admin inbox. This is documented in settings.
 
-### 7.6 Deployment and cutover
+### 7.6 Original VPS deployment and cutover (superseded; do not follow)
 
-- Cloudflare currently proxies the domain to GitHub Pages. DNS resolves to
-  Cloudflare, not GitHub directly.
-- At cutover: provision the VPS, deploy the stack, issue a Cloudflare Origin
-  Certificate (or use DNS-01), point the A record to the VPS, set SSL to Full
-  (strict), then disable GitHub Pages and remove `CNAME` and `index.html`.
-- Keep the existing page live until the new stack passes smoke tests.
-- Protect `/admin/` at the edge with Cloudflare Access or an IP allowlist.
-  Obscurity alone is not a control.
+The originally proposed VPS/Caddy/Gunicorn/PostgreSQL deployment and its origin
+certificate, A-record, and admin-protection steps are superseded. Do not
+provision a VPS or change DNS based on these old steps. Use
+[`render-static-deployment.md`](render-static-deployment.md), and preserve the
+legacy Pages deployment until the owner confirms the Render custom domain,
+managed TLS, `www` redirect, and direct-route smoke checks.
 
-## 8. Testing strategy
+## 8. Original backend testing strategy (reference)
 
 Backend:
 
@@ -364,19 +385,18 @@ Backend:
 Frontend:
 
 - `tsc --noEmit`, ESLint, production build.
-- Vitest + React Testing Library for the API client, state components, and
-  contact form behaviour.
+- Vitest + React Testing Library for static content, routes, and SEO metadata.
 - Manual keyboard and screen-reader pass per page.
 - Lighthouse on Home, Projects, Project detail, CV, Contact.
 
 Deployment:
 
-- Clean-VM deploy from the repository.
-- HTTPS verified.
-- Uploaded file survives a container restart.
-- Database and media restore drill.
+- Render Static Site build with `npm ci && npm run build`, publishing `dist`.
+- SPA rewrite serves `index.html` for client-side routes, including refreshes.
+- Owner verifies the Render URL, apex domain, `www` redirect, TLS, and assets.
+- No backend database, uploaded media volume, or backend service is deployed.
 
-## 9. Phases
+## 9. Original project phases (historical, not the current deployment plan)
 
 | Phase | Scope | Stop condition |
 |---|---|---|
@@ -395,6 +415,8 @@ Deployment:
 
 Content:
 
+- These items block publication of the corresponding content only. Empty
+  states are intentional and do not block the static deployment.
 - Confirm project-to-repository mapping. Book API repository was not found.
   Legal Document RAG repository is ambiguous. KAVACH naming is ambiguous.
 - Four real CV PDFs with versions and target roles.
@@ -405,9 +427,9 @@ Content:
 - Optional portrait, only if a real professional photo exists.
 
 Environment:
-
 - Docker Engine and Compose are not installed on the development machine.
-  PostgreSQL is not installed either. Phase 1 requires one of them.
+  PostgreSQL is not installed either. These are backend-source development
+  dependencies only; they are not required to build or deploy the static site.
 - The reference images remain unreadable. The live URL is the source of truth
   unless Star describes a material difference.
 
@@ -415,7 +437,8 @@ Environment:
 
 - SPA metadata is not visible to crawlers that do not execute JavaScript.
 - PDF preview is unreliable on iOS Safari; download is always offered.
-- A single VPS has no redundancy. Backups are the mitigation.
+- The original single-VPS design has no redundancy; that deployment is
+  superseded and is not an active production risk.
 - Email notification depends on SMTP; storage-first prevents data loss.
 - Django Admin is functional but not a polished editorial experience.
 - No site-wide search; seven projects are better served by filters.

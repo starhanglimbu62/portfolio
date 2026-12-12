@@ -28,12 +28,18 @@ function setMeta(attribute: "name" | "property", key: string, content: string | 
 
 export function useSeo(metadata: SeoMetadata): void {
   useEffect(() => {
+    const image = metadata.image?.trim();
+
     document.title = metadata.title;
     setMeta("name", "description", metadata.description);
     setMeta("property", "og:title", metadata.title);
     setMeta("property", "og:description", metadata.description);
     setMeta("property", "og:url", new URL(metadata.canonical ?? window.location.pathname, canonicalOrigin).href);
-    setMeta("property", "og:image", metadata.image);
+    setMeta(
+      "property",
+      "og:image",
+      image ? new URL(image, canonicalOrigin).href : undefined,
+    );
 
     const canonicalUrl = new URL(metadata.canonical ?? window.location.pathname, canonicalOrigin);
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');

@@ -2,12 +2,10 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import { CategoryFilter } from "../components/CategoryFilter";
 import { EmptyState } from "../components/EmptyState";
-import { ErrorState } from "../components/ErrorState";
-import { LoadingState } from "../components/LoadingState";
 import { ProjectCard } from "../components/ProjectCard";
-import { useApi } from "../hooks/useApi";
+import { portfolio } from "../data/portfolio";
 import { useSeo } from "../hooks/useSeo";
-import type { PaginatedResponse, ProjectCategory, ProjectSummary } from "../types/api";
+import { getProjectPage } from "../lib/projects";
 
 function requestedPage(value: string | null): number {
   const parsed = Number(value);
@@ -17,12 +15,11 @@ function requestedPage(value: string | null): number {
 export function ProjectsPage() {
   const [searchParams] = useSearchParams();
   const activeCategory = searchParams.get("category");
-  const page = requestedPage(searchParams.get("page"));
-  const query = new URLSearchParams();
-  if (activeCategory) {
-    query.set("category", activeCategory);
-  }
-  query.set("page", String(page));
+  const projectPage = getProjectPage(
+    portfolio.projects,
+    activeCategory,
+    requestedPage(searchParams.get("page")),
+  );
 
   useSeo({
     title: "Work | Star Hang Limbu",
@@ -30,8 +27,12 @@ export function ProjectsPage() {
     canonical: `/projects${activeCategory ? `?category=${encodeURIComponent(activeCategory)}` : ""}`,
   });
 
-  const categories = useApi<ProjectCategory[]>("/api/project-categories/");
-  const projects = useApi<PaginatedResponse<ProjectSummary>>(`/api/projects/?${query.toString()}`);
+  function pageUrl(page: number) {
+    const params = new URLSearchParams();
+    if (activeCategory) params.set("category", activeCategory);
+    params.set("page", String(page));
+    return `/projects?${params.toString()}`;
+  }
 
   return (
     <main className="projects-page" id="main" tabIndex={-1}>
@@ -40,50 +41,37 @@ export function ProjectsPage() {
         <h1 tabIndex={-1}>Projects</h1>
       </header>
 
-      {categories.error ? (
-        <ErrorState message="Project categories could not be loaded." onRetry={categories.retry} />
-      ) : categories.isLoading ? (
-        <LoadingState label="Loading project categories" />
-      ) : (
-        <CategoryFilter activeCategory={activeCategory} categories={categories.data ?? []} />
-      )}
+      <CategoryFilter
+        activeCategory={activeCategory}
+        categories={portfolio.projectCategories}
+      />
 
-      {projects.isLoading ? (
-        <LoadingState label="Loading projects" />
-      ) : projects.error ? (
-        <ErrorState message="Projects could not be loaded." onRetry={projects.retry} />
-      ) : projects.data?.results.length ? (
+      {projectPage.items.length ? (
         <>
           <div className="project-card-grid">
-            {projects.data.results.map((project) => (
+            {projectPage.items.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
-          {projects.data.previous || projects.data.next ? (
+          {projectPage.pageCount > 1 ? (
             <nav aria-label="Project pages" className="project-pagination">
-              {projects.data.previous ? (
+              {projectPage.hasPrevious ? (
                 <Link
                   aria-label="Previous page"
                   className="project-pagination__link"
-                  to={`/projects?${new URLSearchParams({
-                    ...(activeCategory ? { category: activeCategory } : {}),
-                    page: String(Math.max(1, page - 1)),
-                  }).toString()}`}
+                  to={pageUrl(projectPage.page - 1)}
                 >
                   Previous
                 </Link>
               ) : <span />}
               <span aria-current="page" className="project-pagination__current">
-                Page {page}
+                Page {projectPage.page} of {projectPage.pageCount}
               </span>
-              {projects.data.next ? (
+              {projectPage.hasNext ? (
                 <Link
                   aria-label="Next page"
                   className="project-pagination__link"
-                  to={`/projects?${new URLSearchParams({
-                    ...(activeCategory ? { category: activeCategory } : {}),
-                    page: String(page + 1),
-                  }).toString()}`}
+                  to={pageUrl(projectPage.page + 1)}
                 >
                   Next
                 </Link>

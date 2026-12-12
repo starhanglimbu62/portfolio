@@ -1,4 +1,4 @@
-import type { Education, Experience } from "../types/api";
+import type { Education, Experience } from "../types/content";
 
 function formatDate(date: string, isCurrent: boolean) {
   if (isCurrent) return "Present";

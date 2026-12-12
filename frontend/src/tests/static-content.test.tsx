@@ -1,0 +1,88 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router-dom";
+
+import App from "../App";
+import { CvCard } from "../components/CvCard";
+import type { CVDocument } from "../types/content";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("static portfolio content", () => {
+  it("does not create a mailto action when profile email is missing", () => {
+    render(
+      <MemoryRouter initialEntries={["/contact"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
+  });
+
+  it("uses only the supplied local CV file and hides actions when it is absent", () => {
+    const cv: CVDocument = {
+      slug: "backend",
+      title: "Backend CV",
+      description: "",
+      target_role: "Backend Engineer",
+      file: "/assets/backend-cv.pdf",
+      version: "1",
+      updated_at: "2026-01-01",
+    };
+
+    const { rerender } = render(<CvCard cv={cv} />);
+    expect(screen.getByRole("link", { name: "Download CV" }).getAttribute("href")).toBe(
+      "/assets/backend-cv.pdf",
+    );
+    expect(screen.getByRole("button", { name: "Preview Backend CV" })).toBeTruthy();
+
+    rerender(<CvCard cv={{ ...cv, file: null }} />);
+    expect(screen.queryByRole("link", { name: "Download CV" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Preview Backend CV" })).toBeNull();
+  });
+
+  it("renders the app without requesting API data", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    for (const path of [
+      "/",
+      "/about",
+      "/projects",
+      "/projects?category=unknown&page=4",
+      "/projects/missing",
+      "/certifications",
+      "/cv",
+      "/contact",
+    ]) {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>,
+      );
+      unmount();
+    }
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("shows deliberate empty states for an unknown project category and slug", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/projects?category=unknown"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "No projects found" })).toBeTruthy();
+
+    unmount();
+    render(
+      <MemoryRouter initialEntries={["/projects/missing"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "Project not found" })).toBeTruthy();
+  });
+});
