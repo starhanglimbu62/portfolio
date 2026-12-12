@@ -34,18 +34,6 @@ export function EditorialHero({
   return (
     <section className="editorial-hero" aria-label="Introduction">
       <div className="editorial-hero__inner">
-        <header className="editorial-hero__topbar">
-          <p className="editorial-hero__brand">
-            {name}
-            <span className="editorial-hero__brand-dot" aria-hidden="true" />
-          </p>
-          <nav className="editorial-hero__topnav" aria-label="Hero links">
-            <Link to="/about">About</Link>
-            <Link to="/projects">Work</Link>
-            <Link to="/contact">Contact</Link>
-          </nav>
-        </header>
-
         <div className="editorial-hero__main">
           <div className="editorial-hero__copy">
             <p className="editorial-hero__eyebrow">{roleLabel}</p>
