@@ -12,14 +12,16 @@ afterEach(() => {
 });
 
 describe("static portfolio content", () => {
-  it("does not create a mailto action when profile email is missing", () => {
+  it("shows a mailto action when profile email is configured", () => {
     render(
       <MemoryRouter initialEntries={["/contact"]}>
         <App />
       </MemoryRouter>,
     );
 
-    expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
+    const mailto = document.querySelector('a[href^="mailto:"]');
+    expect(mailto).not.toBeNull();
+    expect(mailto?.getAttribute("href")).toBe("mailto:limbustarhang@gmail.com");
   });
 
   it("uses only the supplied local CV file and hides actions when it is absent", () => {

@@ -82,6 +82,7 @@ export interface Certification {
   credential_url: string | null;
   file: PublicAssetPath | null;
   file_type: "image" | "pdf" | null;
+  image: PublicAssetPath | null;
   is_featured: boolean;
 }
 

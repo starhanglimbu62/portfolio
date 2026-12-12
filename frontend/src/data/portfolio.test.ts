@@ -14,19 +14,16 @@ describe("portfolio content", () => {
     expect(portfolio).toHaveProperty("experience");
   });
 
-  it("allows the profile to be unavailable", () => {
-    expect(portfolio.profile).toBeNull();
+  it("has a configured profile", () => {
+    expect(portfolio.profile).not.toBeNull();
+    expect(portfolio.profile?.full_name).toBe("Star Hang Songmi Limbu");
   });
 
-  it("accepts empty collections until verified content is available", () => {
-    expect(portfolio.socialLinks).toEqual([]);
-    expect(portfolio.skillCategories).toEqual([]);
-    expect(portfolio.projectCategories).toEqual([]);
-    expect(portfolio.projects).toEqual([]);
-    expect(portfolio.certifications).toEqual([]);
-    expect(portfolio.cvs).toEqual([]);
-    expect(portfolio.education).toEqual([]);
-    expect(portfolio.experience).toEqual([]);
+  it("contains configured content collections", () => {
+    expect(portfolio.socialLinks.length).toBeGreaterThan(0);
+    expect(portfolio.skillCategories.length).toBeGreaterThan(0);
+    expect(portfolio.certifications.length).toBeGreaterThan(0);
+    expect(portfolio.cvs.length).toBeGreaterThan(0);
   });
 
   it("keeps project slugs unique", () => {

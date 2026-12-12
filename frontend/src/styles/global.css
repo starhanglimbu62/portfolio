@@ -869,6 +869,16 @@ a:hover {
   border-bottom: 1px solid var(--line);
 }
 
+.certificate-card__image {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
 .certificate-card__details h2,
 .cv-card h2 {
   margin: 0.6rem 0;
