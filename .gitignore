@@ -17,7 +17,7 @@ htmlcov/
 backend/media/
 backend/staticfiles/
 
-# Frontend (Phase 5)
+# Frontend
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/

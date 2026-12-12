@@ -12,6 +12,7 @@ admin.site.index_title = "Content"
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include("apps.core.urls")),
+    path("api/", include("apps.portfolio.urls")),
 ]
 
 if settings.DEBUG:

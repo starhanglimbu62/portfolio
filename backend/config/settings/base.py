@@ -55,6 +55,15 @@ ASGI_APPLICATION = "config.asgi.application"
 
 DATABASES = {"default": parse_database_url(require_env("DATABASE_URL"))}
 
+DJANGO_TRUST_X_FORWARDED_FOR = False
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": str(BASE_DIR / "cache"),
+    }
+}
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -90,6 +99,9 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+    "DEFAULT_THROTTLE_RATES": {
+        "contact": "5/hour",
+    },
 }
 
 SESSION_COOKIE_HTTPONLY = True

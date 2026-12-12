@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://starhanglimbu.com.np/sitemap.xml

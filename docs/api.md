@@ -439,6 +439,8 @@ Production never returns a traceback in a JSON response. `DEBUG` is false.
 
 - API responses: `Cache-Control: no-cache` so admin edits appear on refresh.
   No Redis and no server-side page cache.
+- Contact rate-limit state uses a shared file-based cache so Gunicorn workers on
+  the single VPS enforce the same per-IP limit.
 - `/media/*`: immutable, one-year cache. Uploaded filenames include a random
   suffix from Django.
 - `/static/*`: immutable, one-year cache. Filenames are content-hashed by Vite
