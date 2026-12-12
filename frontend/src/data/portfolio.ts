@@ -21,7 +21,7 @@ export const portfolio: PortfolioContent = {
       status: "open",
       note: "Open to software engineering internships, junior full-stack/backend roles, and AI engineering opportunities.",
     },
-    portrait: null,
+    portrait: "/images/photo.png",
     updated_at: "2026-12-12",
   },
   socialLinks: [

@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 
+import { EditorialHero } from "../components/EditorialHero";
 import { EmptyState } from "../components/EmptyState";
 import { ProjectIndex } from "../components/ProjectIndex";
 import { SectionHeading } from "../components/SectionHeading";
@@ -48,6 +49,51 @@ export function HomePage() {
           <SectionHeading label="About" title="About" />
           <EmptyState title="About not available" message="A profile biography has not been added yet." />
           <EmptyState title="No skills yet" message="Skills have not been added yet." />
+        </section>
+      </main>
+    );
+  }
+
+  if (data.portrait) {
+    return (
+      <main id="main" tabIndex={-1}>
+        <EditorialHero
+          bigWord="PORTFOLIO"
+          roleLabel={data.headline}
+          name={data.display_name}
+          location={data.location}
+          websiteUrl="https://starhanglimbu.com.np"
+          headline={data.display_name}
+          intro={data.hero_intro}
+          availabilityNote={data.availability.note}
+          ctaText="View work"
+          ctaTo="/projects"
+          portraitSrc={data.portrait}
+          portraitAlt={`Portrait of ${data.full_name}`}
+          socialLinks={portfolio.socialLinks}
+        />
+
+        <section className="page-section">
+          <SectionHeading
+            action={<Link to="/projects">View all work</Link>}
+            label="Selected work"
+            title="Selected work"
+          />
+          <ProjectIndex
+            projects={portfolio.projects.filter((project) => project.is_featured)}
+          />
+        </section>
+
+        <section className="page-section about-teaser">
+          <SectionHeading label="About" title="About" />
+          {data.about ? <p className="prose">{data.about}</p> : (
+            <EmptyState title="About not available" message="A profile biography has not been added yet." />
+          )}
+          {skillSummary.length ? (
+            <p className="skill-summary">{skillSummary.join(" · ")}</p>
+          ) : (
+            <EmptyState title="No skills yet" message="Skills have not been added yet." />
+          )}
         </section>
       </main>
     );
