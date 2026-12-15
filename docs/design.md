@@ -16,6 +16,12 @@ not deploy Django, PostgreSQL, a contact API, or backend media storage. The
 backend source, `docs/api.md`, and `docs/erd.md` remain available for local
 development and reference only.
 
+Current frontend refinements keep the static architecture: the primary identity
+is Software Engineer with backend, full-stack, and applied-AI focus areas;
+project pages document objective, contribution, architecture, challenges,
+decisions, and status; and the contact form opens a prefilled email draft
+without storing form data on the site.
+
 Render account authorization, Cloudflare DNS edits, custom-domain verification,
 TLS, redirects, and final cutover are owner-only actions. The root `CNAME` was
 removed at the owner's request; the root `index.html`, existing Pages

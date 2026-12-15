@@ -15,7 +15,10 @@ export function Footer({
     <footer className="site-footer">
       <div className="site-footer__inner">
         <p className="eyebrow">Contact</p>
-        <h2>Open to internships and junior software engineering roles.</h2>
+        <h2>
+          {profile?.availability.note ||
+            "Open to internships and junior software engineering roles."}
+        </h2>
         {email ? (
           <a className="footer-email" href={`mailto:${email}`}>
             {email}

@@ -2,6 +2,23 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
+describe("static app shell", () => {
+  const appShell = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
+  const globalCss = readFileSync(resolve(process.cwd(), "src/styles/global.css"), "utf8");
+
+  it("does not disable browser zoom or touch zoom", () => {
+    expect(appShell).not.toMatch(/gesture(?:start|change|end)/);
+    expect(appShell).not.toMatch(/ctrlKey\s*&&/);
+    expect(globalCss).not.toContain("touch-action: pan-x pan-y");
+  });
+
+  it("does not keep unused font packages", () => {
+    const packageJson = JSON.parse(readFileSync(resolve(process.cwd(), "package.json"), "utf8"));
+
+    expect(packageJson.dependencies).not.toHaveProperty("@fontsource-variable/geist");
+  });
+});
+
 describe("Render static-site Blueprint", () => {
   it("defines only the approved static hosting service and SPA rewrite", () => {
     const blueprintPath = resolve(process.cwd(), "../render.yaml");

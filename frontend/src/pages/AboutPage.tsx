@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { EmptyState } from "../components/EmptyState";
 import { SectionHeading } from "../components/SectionHeading";
@@ -91,6 +91,10 @@ export function AboutPage() {
 
       <section className="page-section">
         <SectionHeading label="Timeline" title="Education and experience" />
+        <p className="page-intro about-timeline-intro">
+          Employment and education are listed here. Academic and personal software projects are documented on the{" "}
+          <Link to="/projects">Projects</Link> page.
+        </p>
         {!education.length && !experience.length ? (
           <EmptyState
             title="No timeline entries yet"

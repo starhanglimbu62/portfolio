@@ -22,7 +22,6 @@ html {
   min-width: 0;
   scroll-behavior: smooth;
   font-size: clamp(15px, 0.2vw + 14px, 18px);
-  touch-action: pan-x pan-y;
 }
 
 body {
@@ -562,20 +561,6 @@ main { min-width: 0; }
   position: relative;
   z-index: 1;
 }
-.home-hero__portrait-note {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  color: var(--muted);
-  background: var(--note-bg);
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
-}
-
 @media (min-width: 58rem) {
   .home-hero__grid {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
@@ -1098,6 +1083,7 @@ main { min-width: 0; }
 }
 
 /* Timeline */
+.about-timeline-intro { margin-bottom: 1.75rem; }
 .timeline {
   border-top: 1px solid var(--line);
 }
