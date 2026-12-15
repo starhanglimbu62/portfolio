@@ -27,6 +27,31 @@ describe("static portfolio content", () => {
     expect(screen.getByLabelText("Message")).toBeTruthy();
   });
 
+  it("presents the primary role, specializations, and engineering evidence on the site", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getAllByText(/Software Engineer/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Backend Engineering/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Full-Stack Development/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/AI Integration/).length).toBeGreaterThan(0);
+
+    unmount();
+    render(
+      <MemoryRouter initialEntries={["/projects/chitthiai"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("heading", { name: "Objective" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Challenges" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Engineering decisions" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Status" })).toBeTruthy();
+  });
+
   it("uses only the supplied local CV file and hides actions when it is absent", () => {
     const cv: CVDocument = {
       slug: "backend",
