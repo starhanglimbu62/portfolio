@@ -10,6 +10,7 @@ type EditorialHeroProps = {
   portraitAlt: string;
   location?: string;
   availabilityNote?: string;
+  focusAreas?: string[];
 };
 
 export function EditorialHero({
@@ -22,6 +23,7 @@ export function EditorialHero({
   portraitAlt,
   location,
   availabilityNote,
+  focusAreas,
 }: EditorialHeroProps) {
   return (
     <section className="home-hero" aria-label="Introduction">
@@ -50,7 +52,9 @@ export function EditorialHero({
             </div>
             <div>
               <dt className="home-hero__meta-label">Focus</dt>
-              <dd className="home-hero__meta-value">API design · Data systems · AI integration</dd>
+              <dd className="home-hero__meta-value">
+                {focusAreas?.length ? focusAreas.join(" · ") : "Backend · Full-stack · Applied AI"}
+              </dd>
             </div>
             <div>
               <dt className="home-hero__meta-label">Availability</dt>

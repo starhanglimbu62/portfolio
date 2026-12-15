@@ -8,6 +8,7 @@ export interface Profile {
   full_name: string;
   display_name: string;
   headline: string;
+  specializations: string[];
   hero_intro: string;
   about: string;
   philosophy: string;

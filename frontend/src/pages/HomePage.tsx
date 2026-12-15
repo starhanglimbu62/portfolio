@@ -63,6 +63,7 @@ export function HomePage() {
           portraitSrc={data.portrait}
           portraitAlt={`Portrait of ${data.full_name}`}
           availabilityNote={data.availability.note}
+          focusAreas={data.specializations}
         />
       ) : (
         <section className="page-section page-title">
@@ -80,7 +81,7 @@ export function HomePage() {
       <section className="proof-strip" aria-label="At a glance">
         <div className="proof-strip__item">
           <p className="proof-strip__label">Specializations</p>
-          <p className="proof-strip__value">Backend / Full-Stack / AI Integration</p>
+          <p className="proof-strip__value">{data.specializations.join(" / ")}</p>
           <p className="proof-strip__detail">Software engineering work across APIs, web applications, and applied AI features.</p>
         </div>
         <div className="proof-strip__item">

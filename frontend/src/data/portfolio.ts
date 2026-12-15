@@ -5,6 +5,11 @@ export const portfolio: PortfolioContent = {
     full_name: "Star Hang Songmi Limbu",
     display_name: "Star Hang Limbu",
     headline: "Software Engineer",
+    specializations: [
+      "Backend Engineering",
+      "Full-Stack Development",
+      "AI Integration / Applied AI/ML",
+    ],
     hero_intro:
       "I’m a final-year Computer Engineering student in Kathmandu building backend systems, full-stack web applications, and applied AI features. My projects include Django and FastAPI APIs, React/Vue interfaces, PostgreSQL/Redis data models, and RAG-based tools with grounding and guardrails.",
     about:
