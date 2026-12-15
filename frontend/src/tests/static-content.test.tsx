@@ -12,7 +12,7 @@ afterEach(() => {
 });
 
 describe("static portfolio content", () => {
-  it("shows a mailto action when profile email is configured", () => {
+  it("shows a mailto action and contact form when profile email is configured", () => {
     render(
       <MemoryRouter initialEntries={["/contact"]}>
         <App />
@@ -22,6 +22,9 @@ describe("static portfolio content", () => {
     const mailto = document.querySelector('a[href^="mailto:"]');
     expect(mailto).not.toBeNull();
     expect(mailto?.getAttribute("href")).toBe("mailto:limbustarhang@gmail.com");
+    expect(screen.getByRole("button", { name: "Open email draft" })).toBeTruthy();
+    expect(screen.getByLabelText("Name")).toBeTruthy();
+    expect(screen.getByLabelText("Message")).toBeTruthy();
   });
 
   it("uses only the supplied local CV file and hides actions when it is absent", () => {

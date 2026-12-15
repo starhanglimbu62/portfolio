@@ -32,10 +32,10 @@ describe("route SEO metadata", () => {
     );
 
     await waitFor(() => {
-      expect(document.title).toBe("Star Hang Limbu | Backend & Full-Stack Developer");
+      expect(document.title).toBe("Star Hang Limbu | Software Engineer");
       expectSeo(
-        "Star Hang Limbu | Backend & Full-Stack Developer",
-        "Backend and full-stack developer in Nepal building Django/FastAPI systems, React interfaces, and applied AI projects.",
+        "Star Hang Limbu | Software Engineer",
+        "Software engineer in Nepal focused on backend engineering, full-stack development, and applied AI integration.",
         "/",
       );
     });
@@ -59,7 +59,7 @@ describe("route SEO metadata", () => {
       expect(document.title).toBe("Projects | Star Hang Limbu");
       expectSeo(
         "Projects | Star Hang Limbu",
-        "Software projects by Star Hang Limbu, including backend APIs, full-stack applications, and applied AI systems.",
+        "Software engineering projects by Star Hang Limbu, including backend APIs, full-stack applications, and applied AI systems.",
         "/projects",
       );
     });

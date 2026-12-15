@@ -5,15 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Backend and full-stack developer in Nepal. Portfolio featuring Django/FastAPI systems, React interfaces, and applied AI projects."
+      content="Software engineer in Nepal focused on backend, full-stack, and applied AI projects. Portfolio featuring Django/FastAPI systems, React interfaces, and practical AI integration."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Star Hang Limbu | Backend &amp; Full-Stack Developer" />
-    <meta property="og:description" content="Backend and full-stack developer in Nepal. Portfolio featuring Django/FastAPI systems, React interfaces, and applied AI projects." />
+    <meta property="og:title" content="Star Hang Limbu | Software Engineer" />
+    <meta property="og:description" content="Software engineer in Nepal focused on backend, full-stack, and applied AI projects. Portfolio featuring Django/FastAPI systems, React interfaces, and practical AI integration." />
     <meta property="og:url" content="https://starhanglimbu.com.np/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
     <link rel="canonical" href="https://starhanglimbu.com.np/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Star Hang Limbu | Backend &amp; Full-Stack Developer</title>
+    <title>Star Hang Limbu | Software Engineer</title>
   </head>
   <body>
     <script>
@@ -25,23 +31,6 @@
             : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
           document.documentElement.dataset.theme = theme;
         } catch {}
-
-        // Prevent zoom-out (including touchpad pinch zoom-out).
-        document.addEventListener("wheel", (e) => {
-          if (e.ctrlKey && e.deltaY > 0) e.preventDefault();
-        }, { passive: false });
-        document.addEventListener("keydown", (e) => {
-          if ((e.ctrlKey || e.metaKey) && (e.key === "-" || e.key === "_")) {
-            e.preventDefault();
-          }
-        });
-        const blockZoomOut = (e) => {
-          const scale = typeof e.scale === "number" ? e.scale : 1;
-          if (scale < 1) e.preventDefault();
-        };
-        document.addEventListener("gesturestart", blockZoomOut, { passive: false });
-        document.addEventListener("gesturechange", blockZoomOut, { passive: false });
-        document.addEventListener("gestureend", blockZoomOut, { passive: false });
       })();
     </script>
     <div id="root"></div>

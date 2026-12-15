@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const tokens = readFileSync(new URL("./tokens.css", import.meta.url), "utf8");
 const globalCss = readFileSync(new URL("./global.css", import.meta.url), "utf8");
+const indexHtml = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
 
 function token(name: string): string | undefined {
   const match = tokens.match(new RegExp(`^\\s*${name}:\\s*([^;]+);`, "m"));
@@ -12,8 +13,9 @@ function token(name: string): string | undefined {
 
 describe("design tokens", () => {
   it("uses the intended typography system", () => {
-    expect(globalCss).toContain("IBM+Plex+Sans");
-    expect(globalCss).toContain("IBM+Plex+Mono");
+    const fontSource = `${globalCss}\n${indexHtml}`;
+    expect(fontSource).toContain("IBM+Plex+Sans");
+    expect(fontSource).toContain("IBM+Plex+Mono");
     expect(token("--font-sans")).toContain("IBM Plex Sans");
     expect(token("--font-mono")).toContain("IBM Plex Mono");
   });

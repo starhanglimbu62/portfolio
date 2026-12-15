@@ -67,9 +67,13 @@ export interface ProjectImage {
 export interface ProjectDetail extends ProjectSummary {
   summary: string;
   problem: string;
+  objective: string;
   contribution: string;
   features: string[];
   architecture: string;
+  challenges: string[];
+  decisions: string[];
+  status: string;
   repo_url: string | null;
   images: ProjectImage[];
   updated_at: string;

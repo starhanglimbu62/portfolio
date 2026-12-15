@@ -65,45 +65,59 @@ export function PdfDialog({
     }
   }
 
+  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target === event.currentTarget) {
+      closeDialog();
+    }
+  }
+
   return (
     <>
-      <button className="text-button" onClick={openDialog} type="button">
+      <button className="pdf-dialog__trigger" onClick={openDialog} type="button">
         {triggerLabel}
       </button>
       <dialog
         aria-labelledby={titleId}
-        className="document-dialog"
+        className="pdf-dialog"
         onCancel={handleCancel}
+        onClick={handleBackdropClick}
         onClose={handleClose}
         onKeyDown={handleKeyDown}
         ref={dialogRef}
       >
-        <div className="document-dialog__header">
-          <h2 id={titleId}>{title}</h2>
-          <button className="text-button" onClick={closeDialog} type="button">
-            Close preview
-          </button>
+        <div className="pdf-dialog__header">
+          <div>
+            <p className="eyebrow">Preview</p>
+            <h2 id={titleId}>{title}</h2>
+          </div>
+          <div className="pdf-dialog__actions">
+            <a className="pdf-dialog__download" download href={downloadUrl}>
+              {downloadLabel}
+            </a>
+            <button className="pdf-dialog__close" onClick={closeDialog} type="button">
+              Close
+            </button>
+          </div>
         </div>
-        {fileType === "image" ? (
-          <img alt={title} className="document-dialog__image" src={fileUrl} />
-        ) : (
-          <object
-            aria-label={`${title} document`}
-            className="document-dialog__pdf"
-            data={fileUrl}
-            type="application/pdf"
-          >
-            <p>
-              Preview unavailable.{" "}
-              <a download href={downloadUrl}>
-                {downloadLabel}
-              </a>
-            </p>
-          </object>
-        )}
-        <a className="document-dialog__download" download href={downloadUrl}>
-          {downloadLabel}
-        </a>
+        <div className="pdf-dialog__body">
+          {fileType === "image" ? (
+            <img alt={title} className="pdf-dialog__image" src={fileUrl} />
+          ) : (
+            <object
+              aria-label={`${title} document`}
+              className="pdf-dialog__frame"
+              data={fileUrl}
+              type="application/pdf"
+            >
+              <p>
+                Preview unavailable.{" "}
+                <a download href={downloadUrl}>
+                  {downloadLabel}
+                </a>
+              </p>
+            </object>
+          )}
+        </div>
       </dialog>
     </>
   );

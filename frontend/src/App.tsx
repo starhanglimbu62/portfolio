@@ -14,7 +14,7 @@ import { CvPage } from "./pages/CvPage";
 import { ContactPage } from "./pages/ContactPage";
 
 function RouteFocusManager() {
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     let focusedHeading: HTMLElement | null = null;
@@ -31,7 +31,7 @@ function RouteFocusManager() {
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => observer.disconnect();
-  }, [pathname, search]);
+  }, [pathname]);
 
   return null;
 }

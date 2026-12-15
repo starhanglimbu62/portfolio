@@ -23,7 +23,9 @@ export function ProjectDetailPage() {
 
   useSeo({
     title: project ? `${project.title} | Star Hang Limbu` : "Project | Star Hang Limbu",
-    description: project?.summary || "Project details from Star Hang Limbu's portfolio.",
+    description:
+      project?.summary ||
+      "Project details from Star Hang Limbu's software engineering portfolio.",
     canonical: pathname,
     image: project?.cover_image ?? undefined,
   });
@@ -93,6 +95,11 @@ export function ProjectDetailPage() {
             <p>{project.problem}</p>
           </ContentSection>
         ) : null}
+        {project.objective ? (
+          <ContentSection title="Objective">
+            <p>{project.objective}</p>
+          </ContentSection>
+        ) : null}
         {project.contribution ? (
           <ContentSection title="My role">
             <p>{project.contribution}</p>
@@ -106,8 +113,27 @@ export function ProjectDetailPage() {
           </ContentSection>
         ) : null}
         {project.architecture ? (
-          <ContentSection title="Technical notes">
+          <ContentSection title="Architecture / technical notes">
             <p>{project.architecture}</p>
+          </ContentSection>
+        ) : null}
+        {project.challenges.length ? (
+          <ContentSection title="Challenges">
+            <ul>
+              {project.challenges.map((challenge) => <li key={challenge}>{challenge}</li>)}
+            </ul>
+          </ContentSection>
+        ) : null}
+        {project.decisions.length ? (
+          <ContentSection title="Engineering decisions">
+            <ul>
+              {project.decisions.map((decision) => <li key={decision}>{decision}</li>)}
+            </ul>
+          </ContentSection>
+        ) : null}
+        {project.status ? (
+          <ContentSection title="Status">
+            <p>{project.status}</p>
           </ContentSection>
         ) : null}
         {project.images.length ? (

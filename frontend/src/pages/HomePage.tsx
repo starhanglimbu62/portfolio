@@ -23,9 +23,9 @@ const coreSkills = [
 export function HomePage() {
   const { pathname } = useLocation();
   useSeo({
-    title: "Star Hang Limbu | Backend & Full-Stack Developer",
+    title: "Star Hang Limbu | Software Engineer",
     description:
-      "Backend and full-stack developer in Nepal building Django/FastAPI systems, React interfaces, and applied AI projects.",
+      "Software engineer in Nepal focused on backend engineering, full-stack development, and applied AI integration.",
     canonical: pathname,
   });
 
@@ -58,7 +58,7 @@ export function HomePage() {
           name={data.display_name}
           location={data.location}
           intro={data.hero_intro}
-          ctaText="See selected work"
+          ctaText="View projects"
           ctaTo="/projects"
           portraitSrc={data.portrait}
           portraitAlt={`Portrait of ${data.full_name}`}
@@ -71,7 +71,7 @@ export function HomePage() {
           <p className="page-intro">{data.hero_intro}</p>
           <div className="home-hero__actions">
             <Link className="primary-link" to="/projects">
-              See selected work <ArrowUpRight />
+              View projects <ArrowUpRight />
             </Link>
           </div>
         </section>
@@ -79,24 +79,24 @@ export function HomePage() {
 
       <section className="proof-strip" aria-label="At a glance">
         <div className="proof-strip__item">
+          <p className="proof-strip__label">Specializations</p>
+          <p className="proof-strip__value">Backend / Full-Stack / AI Integration</p>
+          <p className="proof-strip__detail">Software engineering work across APIs, web applications, and applied AI features.</p>
+        </div>
+        <div className="proof-strip__item">
           <p className="proof-strip__label">Selected projects</p>
           <p className="proof-strip__value">{portfolio.projects.length} documented</p>
-          <p className="proof-strip__detail">Backend, full-stack, and applied AI work with problem, role, and technical notes.</p>
+          <p className="proof-strip__detail">Project pages include the problem, my role, architecture, and technical notes.</p>
         </div>
         <div className="proof-strip__item">
           <p className="proof-strip__label">Live applications</p>
           <p className="proof-strip__value">{liveCount} deployed</p>
-          <p className="proof-strip__detail">Public demos available for selected projects.</p>
+          <p className="proof-strip__detail">Public demos are linked when available; other projects include source code.</p>
         </div>
         <div className="proof-strip__item">
           <p className="proof-strip__label">Technologies used</p>
           <p className="proof-strip__value">{uniqueTechCount} across projects</p>
-          <p className="proof-strip__detail">From API and data layers to frontend and AI tooling.</p>
-        </div>
-        <div className="proof-strip__item">
-          <p className="proof-strip__label">Technical focus</p>
-          <p className="proof-strip__value">{focusAreas.join(" / ")}</p>
-          <p className="proof-strip__detail">Work centered on real application systems, not demo-only UI.</p>
+          <p className="proof-strip__detail">From API/data layers to frontend interfaces and AI tooling ({focusAreas.join(", ")}).</p>
         </div>
       </section>
 

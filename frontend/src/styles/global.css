@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @import "./tokens.css";
 
@@ -1331,7 +1330,21 @@ main { min-width: 0; }
 }
 .contact-detail { padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .contact-detail .eyebrow { display: block; margin-bottom: 0.5rem; }
-.contact-detail p:not(.eyebrow) { color: #3F403D; line-height: 1.75; max-width: 28rem; }
+.contact-detail p:not(.eyebrow) { color: var(--fg-soft); line-height: 1.75; max-width: 28rem; }
+.contact-form { margin-top: 2.25rem; max-width: 38rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.contact-form__label { margin-bottom: 0.6rem; }
+.contact-form__note { color: var(--muted); font-size: 0.92rem; line-height: 1.75; margin-bottom: 1.25rem; max-width: 34rem; }
+.contact-form__field { display: grid; gap: 0.45rem; margin-bottom: 1rem; }
+.contact-form__field span { font-size: 0.9rem; color: var(--fg-soft); }
+.contact-form__field input, .contact-form__field textarea {
+  width: 100%; min-height: 48px; padding: 0.8rem 0.9rem; border: 1px solid var(--line-strong);
+  border-radius: var(--radius); background: var(--surface); color: var(--fg);
+}
+.contact-form__field textarea { min-height: 9rem; resize: vertical; }
+.contact-form__field input:focus-visible, .contact-form__field textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.contact-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+.contact-form__status { color: var(--muted); font-size: 0.92rem; line-height: 1.7; max-width: 28rem; }
+.contact-form__status a { color: var(--accent); }
 @media (min-width: 52rem) {
   .contact-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 4rem; }
 }
@@ -1409,13 +1422,15 @@ main { min-width: 0; }
   border-radius: var(--radius);
 }
 .pdf-dialog__body { padding: 1rem; background: var(--bg-alt); }
-.pdf-dialog__body iframe {
+.pdf-dialog__frame {
+  display: block;
   width: 100%;
   min-height: min(72vh, 52rem);
   border: 1px solid var(--line);
   background: var(--surface-raised);
 }
 .pdf-dialog__image {
+  display: block;
   max-height: min(72vh, 52rem);
   width: auto;
   margin-inline: auto;
