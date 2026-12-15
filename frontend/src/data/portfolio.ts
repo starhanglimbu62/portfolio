@@ -4,9 +4,9 @@ export const portfolio: PortfolioContent = {
   profile: {
     full_name: "Star Hang Songmi Limbu",
     display_name: "Star Hang Limbu",
-    headline: "Software Engineer",
+    headline: "Backend & Full-Stack Developer",
     hero_intro:
-      "Computer Engineering student based in Nepal, building backend and full-stack applications with Django, FastAPI, and React. I also work on applied AI projects, including RAG systems and LLM-integrated tools.",
+      "I build backend systems and full-stack applications, with a focus on API design, data management, and practical AI integration. My work includes Django and FastAPI applications, React interfaces, and retrieval-augmented generation systems.",
     about:
       "I'm Star Hang Songmi Limbu, a final-year Computer Engineering student at Kantipur City College (Purbanchal University) in Kathmandu.\n\nMy main focus is software engineering, with backend development as the area I spend the most time in. I like working close to the core of an application: API design, data models, authentication, and the decisions that affect how a system behaves in practice.\n\nThrough projects, I've built REST APIs with Django and FastAPI, frontend interfaces with React and Vue, and data-backed applications using PostgreSQL, Redis, and Docker. I've also worked on AI-related projects such as a document question-answering RAG backend, a Nepal-focused phishing detection tool, and a privacy-oriented identity verification concept using claim-based verification.",
     philosophy:

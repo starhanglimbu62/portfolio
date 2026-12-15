@@ -45,12 +45,12 @@ export function EditorialHero({
 
           <dl className="home-hero__meta">
             <div>
-              <dt className="home-hero__meta-label">Location</dt>
+              <dt className="home-hero__meta-label">Based in</dt>
               <dd className="home-hero__meta-value">{location || "Kathmandu, Nepal"}</dd>
             </div>
             <div>
               <dt className="home-hero__meta-label">Focus</dt>
-              <dd className="home-hero__meta-value">Backend / Full-Stack / AI Integration</dd>
+              <dd className="home-hero__meta-value">API design · Data systems · AI integration</dd>
             </div>
             <div>
               <dt className="home-hero__meta-label">Availability</dt>
@@ -72,7 +72,6 @@ export function EditorialHero({
             width="1024"
             height="1024"
           />
-          <figcaption className="home-hero__portrait-note">{location || "Kathmandu, Nepal"}</figcaption>
         </figure>
       </div>
     </section>

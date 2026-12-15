@@ -23,15 +23,17 @@ const coreSkills = [
 export function HomePage() {
   const { pathname } = useLocation();
   useSeo({
-    title: "Star Hang Limbu | Software Engineer",
+    title: "Star Hang Limbu | Backend & Full-Stack Developer",
     description:
-      "Software engineer and computer engineering student in Nepal. Backend-focused projects built with Django, FastAPI, React, and applied AI.",
+      "Backend and full-stack developer in Nepal building Django/FastAPI systems, React interfaces, and applied AI projects.",
     canonical: pathname,
   });
 
   const data = portfolio.profile;
   const featured = portfolio.projects.filter((project) => project.is_featured);
   const liveCount = portfolio.projects.filter((project) => project.live_url).length;
+  const uniqueTechCount = new Set(portfolio.projects.flatMap((project) => project.tech_stack)).size;
+  const focusAreas = Array.from(new Set(portfolio.projects.map((project) => project.category.name)));
 
   if (!data) {
     return (
@@ -75,24 +77,28 @@ export function HomePage() {
         </section>
       )}
 
-      <div className="proof-strip" aria-label="At a glance">
+      <section className="proof-strip" aria-label="At a glance">
         <div className="proof-strip__item">
-          <span className="proof-strip__value">{portfolio.projects.length}</span>
-          <span className="proof-strip__label">Projects documented</span>
+          <p className="proof-strip__label">Selected projects</p>
+          <p className="proof-strip__value">{portfolio.projects.length} documented</p>
+          <p className="proof-strip__detail">Backend, full-stack, and applied AI work with problem, role, and technical notes.</p>
         </div>
         <div className="proof-strip__item">
-          <span className="proof-strip__value">{liveCount}</span>
-          <span className="proof-strip__label">Live deployments</span>
+          <p className="proof-strip__label">Live applications</p>
+          <p className="proof-strip__value">{liveCount} deployed</p>
+          <p className="proof-strip__detail">Public demos available for selected projects.</p>
         </div>
         <div className="proof-strip__item">
-          <span className="proof-strip__value">{portfolio.certifications.length}</span>
-          <span className="proof-strip__label">Certifications</span>
+          <p className="proof-strip__label">Technologies used</p>
+          <p className="proof-strip__value">{uniqueTechCount} across projects</p>
+          <p className="proof-strip__detail">From API and data layers to frontend and AI tooling.</p>
         </div>
         <div className="proof-strip__item">
-          <span className="proof-strip__value">{data.location}</span>
-          <span className="proof-strip__label">Based in</span>
+          <p className="proof-strip__label">Technical focus</p>
+          <p className="proof-strip__value">{focusAreas.join(" / ")}</p>
+          <p className="proof-strip__detail">Work centered on real application systems, not demo-only UI.</p>
         </div>
-      </div>
+      </section>
 
       <section className="page-section" id="selected-work">
         <SectionHeading
