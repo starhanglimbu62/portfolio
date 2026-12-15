@@ -52,6 +52,27 @@ describe("static portfolio content", () => {
     expect(screen.getByRole("heading", { name: "Status" })).toBeTruthy();
   });
 
+  it("keeps CV-backed experience and prototype scope visible", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/about"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Trainee (OJT)")).toBeTruthy();
+    expect(screen.getByText("Ilam Municipality")).toBeTruthy();
+
+    unmount();
+    render(
+      <MemoryRouter initialEntries={["/projects/identityai"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("AGE_OVER_18 zero-knowledge claim flow (prototype)")).toBeTruthy();
+    expect(screen.getByText(/Prototype\/concept project/)).toBeTruthy();
+  });
+
   it("uses only the supplied local CV file and hides actions when it is absent", () => {
     const cv: CVDocument = {
       slug: "backend",
