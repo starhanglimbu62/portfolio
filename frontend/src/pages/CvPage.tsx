@@ -15,6 +15,9 @@ export function CvPage() {
       <header className="page-title">
         <p className="eyebrow">Curriculum vitae</p>
         <h1 tabIndex={-1}>CV</h1>
+        <p className="page-intro">
+          A downloadable copy of my CV, with a preview for quick review.
+        </p>
       </header>
       {portfolio.cvs.length ? (
         <div className="cv-card-grid">

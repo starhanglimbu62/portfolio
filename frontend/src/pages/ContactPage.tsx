@@ -6,7 +6,7 @@ import { useSeo } from "../hooks/useSeo";
 export function ContactPage() {
   useSeo({
     title: "Contact | Star Hang Limbu",
-    description: "Contact Star Hang Limbu.",
+    description: "Contact Star Hang Limbu about software engineering opportunities and projects.",
     canonical: "/contact",
   });
   const profile = portfolio.profile;
@@ -17,15 +17,13 @@ export function ContactPage() {
       <header className="page-title">
         <p className="eyebrow">Get in touch</p>
         <h1 tabIndex={-1}>Contact</h1>
+        <p className="page-intro">
+          The easiest way to reach me is by email. I’m open to internships, junior software engineering roles, and project collaborations.
+        </p>
       </header>
 
       <div className="contact-layout">
         <div>
-          <p className="contact-page__intro">
-            {email
-              ? "I’m open to internships, junior roles, and project collaborations. The simplest way to reach me is by email."
-              : "Contact information will appear here when it is available."}
-          </p>
           {email ? (
             <a className="contact-email-large" href={`mailto:${email}`}>
               {email}
@@ -37,6 +35,7 @@ export function ContactPage() {
             />
           )}
           <div style={{ marginTop: "2rem" }}>
+            <p className="eyebrow" style={{ marginBottom: "0.75rem" }}>Elsewhere</p>
             <SocialLinks links={portfolio.socialLinks} />
           </div>
         </div>
@@ -51,8 +50,8 @@ export function ContactPage() {
             <p>{profile?.availability.note || "Open to opportunities."}</p>
           </div>
           <div className="contact-detail">
-            <p className="eyebrow">Good for</p>
-            <p>Internships, entry-level software engineering roles, backend/full-stack work, and AI/ML projects.</p>
+            <p className="eyebrow">Relevant roles</p>
+            <p>Backend, full-stack, or AI-integrated software engineering roles.</p>
           </div>
         </div>
       </div>

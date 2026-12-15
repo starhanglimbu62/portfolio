@@ -49,6 +49,7 @@ export interface ProjectSummary {
   slug: string;
   title: string;
   tagline: string;
+  summary: string;
   category: ProjectCategory;
   tech_stack: string[];
   year: number;

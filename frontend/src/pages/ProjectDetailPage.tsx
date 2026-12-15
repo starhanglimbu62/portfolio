@@ -94,24 +94,24 @@ export function ProjectDetailPage() {
           </ContentSection>
         ) : null}
         {project.contribution ? (
-          <ContentSection title="Contribution">
+          <ContentSection title="My role">
             <p>{project.contribution}</p>
           </ContentSection>
         ) : null}
         {project.features.length ? (
-          <ContentSection title="Features">
+          <ContentSection title="Key details">
             <ul>
               {project.features.map((feature) => <li key={feature}>{feature}</li>)}
             </ul>
           </ContentSection>
         ) : null}
         {project.architecture ? (
-          <ContentSection title="Architecture">
+          <ContentSection title="Technical notes">
             <p>{project.architecture}</p>
           </ContentSection>
         ) : null}
         {project.images.length ? (
-          <ContentSection title="Gallery">
+          <ContentSection title="Screens">
             <div className="project-gallery">
               {project.images.map((image) => (
                 <figure key={image.image}>

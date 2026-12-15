@@ -9,19 +9,28 @@ import { ArrowUpRight } from "../components/icons/ArrowUpRight";
 import { portfolio } from "../data/portfolio";
 import { useSeo } from "../hooks/useSeo";
 
+const coreSkills = [
+  "Python",
+  "Django / DRF",
+  "FastAPI",
+  "React",
+  "PostgreSQL",
+  "Redis",
+  "Docker",
+  "RAG / LLM APIs",
+];
+
 export function HomePage() {
   const { pathname } = useLocation();
   useSeo({
     title: "Star Hang Limbu | Software Engineer",
-    description: "Portfolio of Star Hang Limbu — computer engineering student building web, backend, and AI projects.",
+    description:
+      "Software engineer and computer engineering student in Nepal. Backend-focused projects built with Django, FastAPI, React, and applied AI.",
     canonical: pathname,
   });
 
   const data = portfolio.profile;
   const featured = portfolio.projects.filter((project) => project.is_featured);
-  const skillSummary = portfolio.skillCategories.flatMap((category) =>
-    category.skills.map((skill) => skill.name),
-  );
   const liveCount = portfolio.projects.filter((project) => project.live_url).length;
 
   if (!data) {
@@ -46,7 +55,6 @@ export function HomePage() {
           roleLabel={data.headline}
           name={data.display_name}
           location={data.location}
-          headline={data.headline}
           intro={data.hero_intro}
           ctaText="See selected work"
           ctaTo="/projects"
@@ -90,22 +98,24 @@ export function HomePage() {
         <SectionHeading
           action={<Link to="/projects">View all work</Link>}
           label="Selected work"
-          title="Projects built with care"
+          title="Projects"
         />
         <ProjectIndex projects={featured.length ? featured : portfolio.projects.slice(0, 4)} />
       </section>
 
       <section className="page-section">
-        <SectionHeading label="About" title="A practical builder" action={<Link to="/about">More about me</Link>} />
+        <SectionHeading label="About" title="Background" action={<Link to="/about">More about me</Link>} />
         <div className="about-teaser">
-          {data.about ? <p className="page-intro about-teaser__intro">{data.about}</p> : (
+          {data.about ? (
+            <p className="page-intro about-teaser__intro">
+              {data.about.split("\n\n").slice(0, 2).join(" ")}
+            </p>
+          ) : (
             <EmptyState title="About not available" message="A profile biography has not been added yet." />
           )}
-          {skillSummary.length ? (
-            <p className="skill-summary">{skillSummary.join(" · ")}</p>
-          ) : (
-            <EmptyState title="No skills yet" message="Skills have not been added yet." />
-          )}
+          <p className="skill-summary" aria-label="Core technologies">
+            {coreSkills.join(" · ")}
+          </p>
           <div style={{ marginTop: "1.5rem" }}>
             <SocialLinks links={portfolio.socialLinks} />
           </div>

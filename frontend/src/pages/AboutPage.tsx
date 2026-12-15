@@ -6,11 +6,18 @@ import { Timeline } from "../components/Timeline";
 import { portfolio } from "../data/portfolio";
 import { useSeo } from "../hooks/useSeo";
 
+function renderParagraphs(text: string) {
+  return text.split("\n\n").map((paragraph) => (
+    <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+  ));
+}
+
 export function AboutPage() {
   const { pathname } = useLocation();
   useSeo({
     title: "About | Star Hang Limbu",
-    description: "About Star Hang Limbu and his engineering focus.",
+    description:
+      "Computer engineering student in Nepal focused on backend, full-stack, and applied AI software engineering.",
     canonical: pathname,
   });
 
@@ -20,13 +27,18 @@ export function AboutPage() {
     <main id="main" tabIndex={-1}>
       <section className="page-title page-section">
         <p className="eyebrow">About</p>
-        <h1 tabIndex={-1}>About</h1>
+        <h1 tabIndex={-1}>Background and approach</h1>
+        <p className="page-intro">
+          A short look at what I study, what I build, and how I approach software engineering.
+        </p>
       </section>
 
       <section className="page-section about-content">
         {profile ? (
           <>
-            {profile.about ? <p className="prose prose--lead">{profile.about}</p> : (
+            {profile.about ? (
+              <div className="prose prose--lead">{renderParagraphs(profile.about)}</div>
+            ) : (
               <EmptyState
                 title="Biography not available"
                 message="A profile biography has not been added yet."
@@ -35,19 +47,19 @@ export function AboutPage() {
             <div className="about-grid">
               {profile.philosophy ? (
                 <article>
-                  <p className="eyebrow">Philosophy</p>
-                  <p>{profile.philosophy}</p>
+                  <p className="eyebrow">How I work</p>
+                  {renderParagraphs(profile.philosophy)}
                 </article>
               ) : null}
               {profile.current_focus ? (
                 <article>
                   <p className="eyebrow">Current focus</p>
-                  <p>{profile.current_focus}</p>
+                  {renderParagraphs(profile.current_focus)}
                 </article>
               ) : null}
               {profile.career_interests ? (
                 <article>
-                  <p className="eyebrow">Career interests</p>
+                  <p className="eyebrow">Looking for</p>
                   <p>{profile.career_interests}</p>
                 </article>
               ) : null}
@@ -62,7 +74,7 @@ export function AboutPage() {
       </section>
 
       <section className="page-section">
-        <SectionHeading label="Skills" title="Skills" />
+        <SectionHeading label="Skills" title="Technical skills" />
         {skillCategories.length ? (
           <div className="skill-groups">
             {skillCategories.map((category) => (
@@ -78,17 +90,11 @@ export function AboutPage() {
       </section>
 
       <section className="page-section">
-        <SectionHeading label="Timeline" title="Education" />
-        {!education.length ? (
+        <SectionHeading label="Timeline" title="Education and experience" />
+        {!education.length && !experience.length ? (
           <EmptyState
-            title="No education yet"
-            message="Education entries have not been added yet."
-          />
-        ) : null}
-        {!experience.length ? (
-          <EmptyState
-            title="No experience yet"
-            message="Experience entries have not been added yet."
+            title="No timeline entries yet"
+            message="Education and experience entries have not been added yet."
           />
         ) : null}
         {education.length || experience.length ? (

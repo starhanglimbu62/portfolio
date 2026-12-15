@@ -22,8 +22,9 @@ export function ProjectsPage() {
   );
 
   useSeo({
-    title: "Work | Star Hang Limbu",
-    description: "Selected project work by Star Hang Limbu.",
+    title: "Projects | Star Hang Limbu",
+    description:
+      "Software projects by Star Hang Limbu, including backend APIs, full-stack applications, and applied AI systems.",
     canonical: `/projects${activeCategory ? `?category=${encodeURIComponent(activeCategory)}` : ""}`,
   });
 
@@ -40,7 +41,7 @@ export function ProjectsPage() {
         <p className="eyebrow">Selected work</p>
         <h1 tabIndex={-1}>Projects</h1>
         <p className="page-intro">
-          A collection of web, backend, and AI/ML projects. Each one includes the problem, my contribution, and the technical details.
+          A selection of backend, full-stack, and applied AI projects. Each entry includes the problem, my contribution, and the main technical decisions.
         </p>
       </header>
 

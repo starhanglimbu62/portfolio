@@ -17,7 +17,7 @@ describe("shared application layout", () => {
 
     fireEvent.click(within(screen.getByRole("navigation", { name: "Primary" })).getByRole("link", { name: "About" }));
     await waitFor(() =>
-      expect(document.activeElement).toBe(screen.getByRole("heading", { name: "About" })),
+      expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Background and approach" })),
     );
   });
 

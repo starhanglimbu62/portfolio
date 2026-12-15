@@ -4,22 +4,22 @@ export const portfolio: PortfolioContent = {
   profile: {
     full_name: "Star Hang Songmi Limbu",
     display_name: "Star Hang Limbu",
-    headline: "Software Engineer | Full-Stack & AI Engineering",
+    headline: "Software Engineer",
     hero_intro:
-      "I'm a Computer Engineering student and software developer focused on building practical, scalable software systems. I work across backend engineering, full-stack development, and AI integration, turning complex problems into functional products.",
+      "Computer Engineering student based in Nepal, building backend and full-stack applications with Django, FastAPI, and React. I also work on applied AI projects, including RAG systems and LLM-integrated tools.",
     about:
-      "I'm Star Hang Songmi Limbu, a final-year Computer Engineering student at Kantipur City College, affiliated with Purbanchal University.\n\nMy primary interest lies in software engineering, particularly backend development, full-stack application development, and applied artificial intelligence.\n\nI enjoy understanding how systems work beneath the surface, from API architecture and database design to authentication, data processing, and AI-powered applications.\n\nI've worked on projects involving Django, Django REST Framework, React, Vue.js, PostgreSQL, Redis, Docker, Python, and modern AI technologies. My experience also includes building Retrieval-Augmented Generation (RAG) applications, integrating language models, and experimenting with privacy-preserving identity verification using zero-knowledge proofs.\n\nI believe in learning by building, understanding the underlying engineering decisions, and solving problems that have practical applications.",
+      "I'm Star Hang Songmi Limbu, a final-year Computer Engineering student at Kantipur City College (Purbanchal University) in Kathmandu.\n\nMy main focus is software engineering, with backend development as the area I spend the most time in. I like working close to the core of an application: API design, data models, authentication, and the decisions that affect how a system behaves in practice.\n\nThrough projects, I've built REST APIs with Django and FastAPI, frontend interfaces with React and Vue, and data-backed applications using PostgreSQL, Redis, and Docker. I've also worked on AI-related projects such as a document question-answering RAG backend, a Nepal-focused phishing detection tool, and a privacy-oriented identity verification concept using claim-based verification.",
     philosophy:
-      "I believe good software engineering starts with understanding the problem, not immediately writing code.\n\nI prioritize system design, clear architecture, maintainability, security, and understanding the trade-offs behind technical decisions.\n\nI prefer building things from fundamentals rather than blindly relying on abstractions or generated code. AI is a development tool, not a replacement for engineering judgment.\n\nMy goal is to become an engineer who understands not just how to make software work, but why it works and how to make it reliable.",
+      "I try to understand the problem and the constraints before choosing tools. When I build, I care about clear structure, readable code, and knowing why a decision was made, especially around data, security, and system boundaries.\n\nI prefer learning from fundamentals and hands-on implementation. For AI features, I treat the model as one part of the system and pay attention to the data flow, evaluation, and failure cases around it.",
     current_focus:
-      "Currently focused on strengthening my backend and full-stack engineering skills while exploring practical AI engineering.\n\nAreas I'm actively working on include:\n- Backend architecture and REST API development\n- Django and Django REST Framework\n- React-based frontend development\n- PostgreSQL, Redis, and database optimization\n- Docker, deployment, and CI/CD\n- Retrieval-Augmented Generation (RAG)\n- AI/LLM integration and intelligent applications\n- Authentication, application security, and privacy-preserving technologies",
+      "Right now I'm spending most of my time on backend and full-stack projects, and getting more comfortable with the parts that make software reliable in practice.\n\nI'm focused on designing REST APIs with Django and FastAPI, working with PostgreSQL/Redis data models, building React interfaces on top of real APIs, using Docker for local development and deployment, and building RAG/LLM features with attention to grounding and failure cases.",
     career_interests:
-      "Software Engineering, Backend Development, Full-Stack Development, AI Engineering, Machine Learning Engineering, and AI Integration.",
-    location: "Nepal",
+      "Software engineering roles with a backend or full-stack focus, including teams working on AI-integrated products.",
+    location: "Kathmandu, Nepal",
     email: "limbustarhang@gmail.com",
     availability: {
       status: "open",
-      note: "Open to internships and entry-level software engineering roles (backend, full-stack, AI/ML).",
+      note: "Open to internships and junior software engineering opportunities.",
     },
     portrait: "/images/myphoto.webp",
     updated_at: "2026-12-12",
@@ -180,7 +180,7 @@ export const portfolio: PortfolioContent = {
       is_featured: true,
       summary: "A message risk review tool that helps users spot phishing and scam messages in English and Nepali-English (Romanized Nepali). Instead of only labeling a message as dangerous, it highlights manipulative phrases, explains the risk, and trains users with fresh variations of the same scam pattern.",
       problem: "Students in Nepal frequently receive suspicious messages disguised as scholarships, job offers, eSewa/Khalti payment requests, bank/OTP scams, fake government notices, and impersonation attempts. Most detectors give a generic warning without teaching users what to look for.",
-      contribution: "Built the project as a multi-part application: a FastAPI backend, a web interface, guardrails for input/output safety, and a Chrome extension flow for scanning messages. The system focuses on evidence-based explanations grounded in Nepal-specific scam indicators.",
+      contribution: "I built the application as a FastAPI backend, a web interface, and a Chrome extension flow for scanning messages. I added input/output guardrails so the message is treated as untrusted data and the response is grounded in verifiable evidence and Nepal-specific scam indicators.",
       features: [
         "Paste-and-analyze flow for email, SMS, and WhatsApp messages",
         "Risk verdict with highlighted manipulative phrases",
@@ -208,7 +208,7 @@ export const portfolio: PortfolioContent = {
       is_featured: true,
       summary: "A privacy-first identity verification platform concept for banks and financial institutions. It is designed around claim-based verification so a verifier can confirm what matters (for example, whether a user is over 18) without receiving unnecessary personal identity data.",
       problem: "Traditional KYC workflows repeatedly move sensitive identity information between users, banks, and service providers. Even simple checks often expose full documents and personal fields that are not required for the decision.",
-      contribution: "Designed and built the project as an identity verification system with KYC processing, credential/claim flow, and consent-driven verification. The repository includes backend, web, infrastructure, and documentation for a privacy-by-design verification workflow.",
+      contribution: "I designed and built the system around a consent-driven, claim-based verification flow. The work included the KYC processing flow, credential/claim handling, backend and web application structure, and supporting infrastructure/documentation for a privacy-by-design workflow.",
       features: [
         "Identity document/KYC processing workflow",
         "Claim-based verification instead of full data sharing",
@@ -263,7 +263,7 @@ export const portfolio: PortfolioContent = {
       is_featured: false,
       summary: "A FastAPI backend for document ingestion, semantic search, conversational RAG, and interview booking. It combines vector search, relational storage, conversation memory, and local LLM responses.",
       problem: "RAG applications need more than a prompt: they require ingestion, chunking, embeddings, retrieval, storage, and operational endpoints. This project packages those pieces into a backend API.",
-      contribution: "Built the backend service with document upload/ingestion, embedding-based retrieval, chat endpoints, booking flow, migrations, and dependency-aware health/readiness checks.",
+      contribution: "I built the FastAPI backend, including document ingestion, chunking/embedding pipelines, Qdrant retrieval, Redis-backed conversation memory, booking endpoints, Alembic migrations, and health/readiness checks.",
       features: [
         "Upload and ingest .txt/.pdf documents",
         "Text extraction and chunking",
@@ -291,7 +291,7 @@ export const portfolio: PortfolioContent = {
       is_featured: false,
       summary: "A Django + Vue application for tracking running sessions. Users can record runs, filter by date, view average speed, and see weekly summaries, with role-based access control.",
       problem: "Tracking workouts needs simple CRUD, authenticated access, and useful summaries. The project also demonstrates role-based permissions beyond a single-user app.",
-      contribution: "Implemented the REST API and Vue interface for authentication, run management, filtering, reporting, and role-based access (user, manager, admin).",
+      contribution: "I implemented the Django REST API and Vue 3 interface for JWT authentication, run CRUD, date filtering, weekly reports, and role-based access for user, manager, and admin roles.",
       features: [
         "User registration and JWT login",
         "Create/edit/delete running entries",
@@ -319,7 +319,7 @@ export const portfolio: PortfolioContent = {
       is_featured: false,
       summary: "A Retrieval-Augmented Generation application that lets users query PDF documents in natural language. It uses Azure OpenAI embeddings/chat models with local FAISS similarity search.",
       problem: "Large PDFs are hard to query manually. This project demonstrates a grounded RAG pipeline that retrieves relevant chunks before answering, reducing unsupported responses.",
-      contribution: "Built the PDF-to-answer pipeline: extraction, chunking, embedding, FAISS indexing, retrieval, and grounded answer generation with Azure OpenAI.",
+      contribution: "I built the PDF-to-answer pipeline: text extraction, chunking with overlap, Azure OpenAI embeddings, FAISS indexing, top-k retrieval, and grounded answer generation with source-limited prompting.",
       features: [
         "PDF text extraction",
         "Chunking with overlap for retrieval",
@@ -347,7 +347,7 @@ export const portfolio: PortfolioContent = {
       is_featured: false,
       summary: "A Django-based recipe discovery and meal planning web app. It includes recipe browsing, pantry management with expiration tracking, and an emotion-based suggestion feature, with PWA support.",
       problem: "Meal planning involves more than recipes: users also need to track pantry items and discover food ideas quickly. The project explores combining recipe discovery with pantry and mood-based suggestions.",
-      contribution: "Worked on a modular Django application with recipes, pantry, emotion-recognition, and accounts apps, plus REST API endpoints and a Tailwind-based UI.",
+      contribution: "I worked on the modular Django application structure (recipes, pantry, emotion recognition, accounts), implemented REST API endpoints with DRF, and built the Tailwind-based UI and supporting data import flow.",
       features: [
         "Recipe search and browsing",
         "Detailed recipe pages with ingredients and instructions",

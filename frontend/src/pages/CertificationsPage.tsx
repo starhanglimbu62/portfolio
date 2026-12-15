@@ -6,7 +6,7 @@ import { useSeo } from "../hooks/useSeo";
 export function CertificationsPage() {
   useSeo({
     title: "Certifications | Star Hang Limbu",
-    description: "Certifications held by Star Hang Limbu.",
+    description: "Professional certifications and verified credentials held by Star Hang Limbu.",
     canonical: "/certifications",
   });
 
@@ -15,6 +15,9 @@ export function CertificationsPage() {
       <header className="page-title">
         <p className="eyebrow">Credentials</p>
         <h1 tabIndex={-1}>Certifications</h1>
+        <p className="page-intro">
+          Selected certifications. Where available, each entry includes a verification link or certificate file.
+        </p>
       </header>
       {portfolio.certifications.length ? (
         <div className="certificate-list">

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 type EditorialHeroProps = {
   roleLabel: string;
   name: string;
-  headline: string;
   intro?: string;
   ctaText: string;
   ctaTo: string;
@@ -40,18 +39,18 @@ export function EditorialHero({
               </svg>
             </Link>
             <Link className="text-link" to="/contact">
-              Get in touch
+              Contact
             </Link>
           </div>
 
           <dl className="home-hero__meta">
             <div>
-              <dt className="home-hero__meta-label">Based in</dt>
-              <dd className="home-hero__meta-value">{location || "Nepal"}</dd>
+              <dt className="home-hero__meta-label">Location</dt>
+              <dd className="home-hero__meta-value">{location || "Kathmandu, Nepal"}</dd>
             </div>
             <div>
               <dt className="home-hero__meta-label">Focus</dt>
-              <dd className="home-hero__meta-value">Backend, full-stack, AI/ML</dd>
+              <dd className="home-hero__meta-value">Backend / Full-Stack / AI Integration</dd>
             </div>
             <div>
               <dt className="home-hero__meta-label">Availability</dt>
@@ -73,7 +72,7 @@ export function EditorialHero({
             width="1024"
             height="1024"
           />
-          <figcaption className="home-hero__portrait-note">Kathmandu, Nepal</figcaption>
+          <figcaption className="home-hero__portrait-note">{location || "Kathmandu, Nepal"}</figcaption>
         </figure>
       </div>
     </section>

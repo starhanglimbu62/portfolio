@@ -32,17 +32,18 @@ export function CertificateCard({ certificate }: { certificate: Certification })
       <div className="certificate-card__details">
         <p className="eyebrow">{certificate.issuer}</p>
         <h2>{certificate.title}</h2>
-        <p className="certificate-card__dates">
-          <span>
-            Issued <time dateTime={certificate.issue_date}>{formatDate(certificate.issue_date)}</time>
-          </span>
+        <dl className="certificate-card__meta">
+          <div>
+            <dt>Issued</dt>
+            <dd><time dateTime={certificate.issue_date}>{formatDate(certificate.issue_date)}</time></dd>
+          </div>
           {certificate.expiry_date ? (
-            <span>
-              {expired ? "Expired" : "Expires"}{" "}
-              <time dateTime={certificate.expiry_date}>{formatDate(certificate.expiry_date)}</time>
-            </span>
+            <div>
+              <dt>{expired ? "Expired" : "Expires"}</dt>
+              <dd><time dateTime={certificate.expiry_date}>{formatDate(certificate.expiry_date)}</time></dd>
+            </div>
           ) : null}
-        </p>
+        </dl>
       </div>
       {certificate.credential_url || previewImage || downloadFile ? (
         <div className="certificate-card__actions">
